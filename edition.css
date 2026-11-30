@@ -872,3 +872,5 @@ html,body{overflow-x:clip}
 .dash-meta{display:grid;grid-template-columns:120px 1fr;gap:10px 20px;margin:40px 0 10px;font:14px/1.6 Pretendard,sans-serif;color:#3a3d44}
 .dash-meta dt{color:#7b7e86}
 .dash-meta dd{margin:0;word-break:keep-all}
+.dash-hero-row{grid-template-columns:1fr!important}.dash-hero .cc-im{aspect-ratio:18/11!important}.dash-hero .cc-im img{object-fit:cover;object-position:left top}
+@media (max-width:760px){.dash-hero-row{display:block!important}}
