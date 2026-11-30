@@ -876,3 +876,5 @@ html,body{overflow-x:clip}
 @media (max-width:760px){.dash-hero-row{display:block!important}}
 html,body{overflow-x:clip}
 @media (min-aspect-ratio:16/10){.hs-slide img{object-position:center 8%!important}}
+.hw-row{grid-template-columns:repeat(7,1fr)!important}@media (max-width:1100px) and (min-width:761px){.hw-row{grid-template-columns:repeat(4,1fr)!important}}
+.hw-step b{word-break:keep-all}
