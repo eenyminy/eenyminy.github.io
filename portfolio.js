@@ -304,7 +304,7 @@
   }
   function magazineCurated(p){
     const e=window.PORTFOLIO_EDITION[p.id];
-    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'?'theme-como':p.id==='ai-work'?'theme-ai':p.id==='nat-guide'?'theme-natg':'theme-ocean';
+    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'||p.id==='ninoz-27'?'theme-como':p.id==='ai-work'?'theme-ai':p.id==='nat-guide'?'theme-natg':'theme-ocean';
     let html=magazineHeader(p,e.title,theme);
     const chapterNav=e.sections.filter(s=>s.layout!=='archive').map(s=>[s.id,s.nav||s.label]);
     if(p.id==='cmnz')chapterNav.splice(3,0,['labels','라벨·택']);
