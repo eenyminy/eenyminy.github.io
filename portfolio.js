@@ -370,8 +370,10 @@
   function textileCollageCase(p){
     let html=magazineHeader(p,esc(p.title),'theme-textile theme-textile-a3',esc(p.collageFormat));
     const archive=p.book?'s0':'collection';
-    html+=caseNav([['lookbook','Overview'],[archive,'A3 spreads']]);
+    const reps=p.id==='eland'&&data.elandRepeats?data.elandRepeats:null;
+    html+=caseNav([['lookbook','Overview'],...(reps?[['repeats','Repeats']]:[]),[archive,'A3 spreads']]);
     html+=`<section class="case-section textile-a3-overview" id="case-lookbook">${storySpread([p.cover],[],'quiet')}</section>`;
+    if(reps)html+=`<section class="case-section" id="case-repeats">${storyHeading('Original repeats.','원본 리피트 파일 · 플로럴 · 트로피컬 · 반다나 · 체크 · 컬러웨이')}${graphicRoll(reps.map(r=>({art:r[0],title:r[1]})))}</section>`;
     html+=`<section class="case-section textile-a3-archive" id="case-${archive}">${storyHeading('A3 spreads.',p.collageFormat)}${naturalGallery(p.collageSpreads.map(x=>x[0]),p.collageSpreads.map(x=>x[1]),'textile-a3-gallery',p.book?12:0,'textile-a3-'+p.id)}</section>`;
     return html+storyCredit(p)+caseFooter(p.id);
   }
