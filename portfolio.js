@@ -695,7 +695,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 (function(){
   const bar=document.getElementById('chap-tabs');if(!bar)return;
   const SUB={
-    how:[['#ch-research','STEP 1 데이터로 읽기'],['#project/nat','STEP 2 심볼 정하기'],['#project/nat/graphics','STEP 3 그래픽 그리기'],['#project/ai-work','STEP 4 옷에 입혀 보기'],['#project/nat-guide','STEP 5 기준으로 묶기'],['#project/nat/product','STEP 6 샘플로 확인'],['#project/ai','STEP 7 화보로 완성']],
     brand:[['#project/nat','Brand Identity'],['#project/nat/system','Label System'],['#project/nat-guide','Brand Guidelines'],['#project/nat/graphics','Season Graphics']],
     research:[['#project/dash26','무신사 전체'],['#project/dashod','아웃도어'],['#project/dashkids','아동복']],
     season:[['#project/oh-ss','오디너리홀리데이 25SS'],['#project/oh-fw','오디너리홀리데이 25FW'],['#project/op-ss','오션퍼시픽'],['#project/cmnz','코모니노즈'],['#project/ninoz-27','니노즈 27SS'],['#project/gola-w24','GOLA'],['#project/oh-vd','OH × Von Dutch'],['#project/oh-label','라벨·택']],
@@ -713,7 +712,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
   function show(k){const L=SUB[k]||[];open=k;const head=TT[k];
     sub.innerHTML=`<a class="ct-sub-go" href="${head.getAttribute('href')}">${head.textContent.replace(/^\d+/,'').trim()} 전체 보기 ↓</a>`+L.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
     sub.classList.add('show');sub.scrollLeft=0;const sc=bar.querySelector('.ct-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:head.offsetLeft-(sc.clientWidth-head.offsetWidth)/2,behavior:'smooth'});Object.entries(TT).forEach(([kk,a])=>a.classList.toggle('open',kk===k));a11y()}
-  Object.entries(TT).forEach(([k,a])=>a.addEventListener('click',e=>{e.preventDefault();open===k?close():show(k)}));
+  Object.entries(TT).forEach(([k,a])=>a.addEventListener('click',e=>{e.preventDefault();if(!SUB[k]){close();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'});return}open===k?close():show(k)}));
   sub.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');close();if(h.startsWith('#project'))return;e.preventDefault();const el=document.getElementById(h.slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'})});
   document.addEventListener('click',e=>{if(open&&!bar.contains(e.target))close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
