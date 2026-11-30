@@ -839,3 +839,24 @@ html,body{overflow-x:clip}
 .chap-ko{font:600 clamp(15px,1.35vw,19px)/1.55 Pretendard,sans-serif!important;color:#2b2f38!important;max-width:44em;word-break:keep-all;margin-top:16px!important}
 #ai .chap-ko{color:#d7d9de!important}
 .chap-card img[data-art]{object-fit:contain!important;background:#efede7;padding:8%;box-sizing:border-box}
+
+/* graphic roll */
+.g-roll{position:relative;margin:28px calc(-1 * var(--gutter,24px)) 40px;background:linear-gradient(180deg,#f5f3ee 0%,#ebe7de 100%)}
+.gr-track{display:flex;align-items:flex-end;gap:clamp(36px,6vw,110px);overflow-x:auto;scroll-snap-type:x mandatory;padding:clamp(40px,8vh,90px) 8vw 18px;scrollbar-width:none}
+.gr-track::-webkit-scrollbar{display:none}
+.gr-item{flex:0 0 auto;margin:0;scroll-snap-align:center;display:flex;flex-direction:column;gap:14px}
+.gr-pics{display:flex;align-items:flex-end;gap:clamp(14px,2vw,28px);height:clamp(260px,52vh,560px)}
+.gr-pics .image-button{all:unset;cursor:zoom-in;height:100%;display:block}
+.gr-pics .asset{display:block;height:100%;width:auto;max-width:78vw}
+.gr-pics .asset img{width:100%;height:100%;object-fit:contain}
+.gr-art .asset img{mix-blend-mode:multiply;border-radius:6px}
+.gr-on{height:100%!important}
+.gr-on .asset{box-shadow:0 14px 30px rgba(20,20,20,.16);border-radius:4px;overflow:hidden}
+.has-on .gr-art{height:80%!important}
+.gr-item figcaption{font:13px/1.5 Pretendard,sans-serif;color:#3a3d44;max-width:42ch}
+.gr-item figcaption b{display:block;font-weight:600}
+.gr-item figcaption em{font-style:normal;color:#7b7e86}
+.gr-ctl{display:flex;align-items:center;gap:10px;padding:6px 8vw 26px;font:12px Pretendard,sans-serif;color:#7b7e86}
+.gr-ctl button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid #c9c4b8;display:grid;place-items:center;color:#2b2f38;background:#fff8}
+.gr-ctl button:hover{background:#fff}
+@media (max-width:760px){.g-roll{margin-inline:-20px}.gr-pics{height:46vh}.gr-pics .asset{max-width:84vw}.has-on .gr-pics{height:auto;flex-direction:column;align-items:flex-start}.has-on .gr-art,.has-on .gr-on{height:34vh!important}}
