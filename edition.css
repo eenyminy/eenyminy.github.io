@@ -838,3 +838,4 @@ html,body{overflow-x:clip}
 
 .chap-ko{font:600 clamp(15px,1.35vw,19px)/1.55 Pretendard,sans-serif!important;color:#2b2f38!important;max-width:44em;word-break:keep-all;margin-top:16px!important}
 #ai .chap-ko{color:#d7d9de!important}
+.chap-card img[data-art]{object-fit:contain!important;background:#efede7;padding:8%;box-sizing:border-box}
