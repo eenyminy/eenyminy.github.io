@@ -861,3 +861,14 @@ html,body{overflow-x:clip}
 .gr-ctl button:hover{background:#fff}
 @media (max-width:760px){.g-roll{margin-inline:-20px}.gr-pics{height:46vh}.gr-pics .asset{max-width:84vw}.has-on .gr-pics{height:auto;flex-direction:column;align-items:flex-start}.has-on .gr-art,.has-on .gr-on{height:34vh!important}}
 .is-ghost .gr-on .asset{box-shadow:none;background:transparent}.is-ghost .gr-on .asset img{mix-blend-mode:multiply}
+
+.dash-page{padding-top:28px}
+.dash-top{margin-bottom:28px}
+.dash-switch{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
+.dash-switch a{padding:9px 16px;border-radius:999px;border:1px solid #cfcabd;font:600 14px Pretendard,sans-serif;color:#2b2f38;text-decoration:none;background:#fff}
+.dash-switch a.on{background:#141f3c;color:#fff;border-color:#141f3c}
+.dash-top h1{font:400 clamp(32px,5vw,64px)/1 Archivo,sans-serif;letter-spacing:-.04em;color:#141f3c;margin:0 0 12px}
+.dash-lead{font:600 16px/1.6 Pretendard,sans-serif;color:#2b2f38;max-width:44em;word-break:keep-all}
+.dash-meta{display:grid;grid-template-columns:120px 1fr;gap:10px 20px;margin:40px 0 10px;font:14px/1.6 Pretendard,sans-serif;color:#3a3d44}
+.dash-meta dt{color:#7b7e86}
+.dash-meta dd{margin:0;word-break:keep-all}

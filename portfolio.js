@@ -192,6 +192,17 @@
     const textile=p.category==='textile', analytics=p.category==='data';
     const role=p.role;
     const note=analytics?'공개 랭킹을 분석해 상품 구성·소재·컬러를 제안한 기획 시뮬레이션입니다.':textile?'담당: 텍스타일 패턴 개발과 컬러웨이. 상품 이미지는 패턴의 적용 맥락을 보여주는 기존 자료입니다.':'담당: 상품 그래픽 디자인'+(p.brand.includes('VON DUTCH')?' 및 협업 로고. 상세페이지는 레이아웃 보조 작업입니다.':'.')+' 브랜드 룩북과 상품 사진은 그래픽의 적용 맥락을 보여주는 기존 자료입니다.';
+    if(analytics){
+      const D=[['dash26','무신사 전체 랭킹'],['dashod','스포츠·레저'],['dashkids','아동복 29CM·무신사']];
+      const sec=(p.secs||[])[0]||{items:(p.imgs||[]).map(r=>[r,''])};
+      const refs=sec.items.map(x=>x[0]),caps=sec.items.map(x=>x[1]);
+      let h=`<div class="case-shell"><div class="case-bar"><button type="button" class="case-back" data-close-case>작업으로 돌아가기</button><a href="#top" class="case-bar-title" data-close-case>eenyminy / MD DASHBOARD</a><button type="button" class="close-button" data-close-case>닫기 <span aria-hidden="true">×</span></button></div><div class="page-width dash-page">`;
+      h+=`<div class="dash-top"><span class="case-kicker">MARKET RESEARCH · AI로 만든 MD 대시보드 3종</span><nav class="dash-switch">${D.map(([id,t])=>`<a href="#project/${id}" class="${id===p.id?'on':''}">${t}</a>`).join('')}</nav><h1 id="case-title" tabindex="-1">${esc(p.title)}</h1><p class="dash-lead">${esc(p.caseMeta?.contribution||'')}</p></div>`;
+      h+=`<section class="case-section" id="case-s0"><div class="dash-roll">${refs.map((r,k)=>`<div class="dash-step"><span class="dash-no">${String(k+1).padStart(2,'0')}</span>${figure(r,caps[k]||'')}</div>`).join('')}</div></section>`;
+      const m=p.caseMeta||{};
+      h+=`<dl class="dash-meta">${[['Role',m.role],['Technique',m.technique],['Concept',m.concept],['Data',p.tech]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="case-note">${esc(note)} 실제 대시보드는 데이터 용량이 커서 화면 캡처로 소개합니다.</p></div>`;
+      return h+caseFooter(p.id);
+    }
     let html=caseHeader(p.brand,esc(p.title),esc(p.tech),esc(role),p.id==='texworld'?'2022.12 – 2024.02':p.season,note,p.caseMeta);
     let sections=[...(p.secs||[])];
     const sourceArt=sourceArtSections[p.id];if(sourceArt){const at=sections.findIndex(s=>/LOOKBOOK/.test(s.t));sections.splice(at<0?0:at+1,0,sourceArt);}
@@ -450,7 +461,7 @@
     let html=magazineCaseInner(p);
     const ex=data.extraArt&&data.extraArt[p.id];
     if(ex&&ex.length){
-      const sec=`<section class="case-section" id="case-artwork">${storyHeading('Artwork archive.','실제 작업 원본(AI 파일) '+ex.length+'종 · 옆으로 넘겨 보세요')}${graphicRoll(ex.map(x=>({art:x[0],title:x[1]})))}</section>`;
+      const sec=`<section class="case-section" id="case-artwork">${storyHeading('Artwork archive.','실제 작업 원본(AI 파일) '+ex.length+'종 · 옆으로 넘겨 보세요')}${graphicRoll(ex.map(x=>({art:x[0],title:x[1],on:x[2]||null})))}</section>`;
       const i=html.indexOf('</section>');
       html=i>0?html.slice(0,i+10)+sec+html.slice(i+10):html+sec;
     }
