@@ -210,10 +210,11 @@
       if(sec.art){html+=`<div class="original-art-gallery">${naturalGallery(refs,captions)}</div>`;}else if(p.book){
         const pages=p.bookPages || ['bk/c0.jpg','bk/p1.jpg','bk/c1.jpg'];html+=naturalGallery(pages,[],'',18,'textile-book');
       }else if(/LOOKBOOK|^MOOD$/.test(sec.t))html+=editorialGallery(refs,captions);
+      else if(analytics)html+=`<div class="dash-roll">${refs.map((r,k)=>`<div class="dash-step"><span class="dash-no">${String(k+1).padStart(2,'0')}</span>${figure(r,captions[k]||'')}</div>`).join('')}</div>`;
       else html+=naturalGallery(refs,captions,analytics?'':refs.length>10?'three':'',refs.length>18?18:0,`section-${i}`);
       html+='</section>';
     }
-    if(analytics){const url=p.id==='dash26'?'https://claude.ai/artifact/W37BT8qaXu7NQG1utdKHoG':'https://claude.ai/artifact/3mZ97i5C6XnySQKcgR2ui9';html+=`<p class="case-note">${esc(note)}</p><p style="margin-top:25px"><a class="text-link" href="${url}" target="_blank" rel="noopener noreferrer">기존 라이브 대시보드 열기 <span class="link-plus" aria-hidden="true">＋</span></a></p>`;}
+    if(analytics){html+=`<p class="case-note">${esc(note)} 실제 대시보드는 데이터 용량이 커서 화면 캡처로 소개합니다.</p>`;}
     return html+caseFooter(p.id);
   }
 
