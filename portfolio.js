@@ -304,7 +304,7 @@
   }
   function magazineCurated(p){
     const e=window.PORTFOLIO_EDITION[p.id];
-    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'?'theme-como':'theme-ocean';
+    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'?'theme-como':p.id==='ai-work'?'theme-ai':'theme-ocean';
     let html=magazineHeader(p,e.title,theme);
     const chapterNav=e.sections.filter(s=>s.layout!=='archive').map(s=>[s.id,s.nav||s.label]);
     if(p.id==='cmnz')chapterNav.splice(3,0,['labels','라벨·택']);
@@ -316,7 +316,8 @@
       }
       const refs=s.refs,caps=s.caps||[];
       const title=s.id==='wear'?'Worn in real life.':s.id==='knit'?'The knit story.':s.id==='poster'?'In store.':s.id==='invitation'?'You’re invited.':s.title;
-      html+=`<section class="case-section story-chapter ${s.layout==='art'?'art-chapter':''}" id="case-${s.id}">${i?storyHeading(title):''}`;
+      html+=`<section class="case-section story-chapter ${s.layout==='art'?'art-chapter':''}" id="case-${s.id}">${p.id==='ai-work'?`<p class="ai-step-label">${esc(s.label)}</p>`+storyHeading(title,s.copy):i?storyHeading(title):''}`;
+      if(s.layout==='note'){html+=`<dl class="system-flow ai-limits">${s.points.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>`;continue;}
       if(s.layout==='archive'||s.id==='production')html+=`<details class="artwork-details"><summary>제작 원본 보기</summary>${naturalGallery(refs,caps,'three')}</details>`;
       else if(s.layout==='art')html+=`<div class="story-art-pair">${refs.map((r,j)=>still(r,caps[j]||'')).join('')}</div>`;
       else if(s.layout==='knit')html+=storySpread([refs[0]],['고객 착용 스냅 / 무신사'],'quiet')+storySpread(refs.slice(1,3),[],'pair')+storySpread([refs[3]],['Beige'],'quiet');

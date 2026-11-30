@@ -807,3 +807,9 @@ html,body{overflow-x:clip}
 #ch-season .cc-im{aspect-ratio:4/5!important;flex:none!important;border-radius:8px}
 #ch-season .cc-tx b{font-size:clamp(20px,2vw,28px)}
 @media (max-width:760px){#ch-season .chap-row{grid-template-columns:1fr!important;gap:34px!important}}
+
+/* AI workflow */
+.theme-ai{--story-paper:#f3f1ec}.theme-ai .case-top h1{color:#2f2c29}.theme-ai .ai-step-label{font:600 12px/1 Pretendard,sans-serif;letter-spacing:.18em;color:#b5695a;margin:0 0 14px}.theme-ai .story-technical{margin-top:30px}.theme-ai .story-technical .story-photo{background:#fff;padding:14px}.theme-ai .story-technical figcaption{color:#5d5853}.theme-ai .ai-limits{margin-top:10px}
+.theme-ai .ai-limits>div{grid-template-columns:190px 1fr!important}.theme-ai .ai-limits dt{white-space:nowrap;font-weight:600;color:#2f2c29}
+@media(max-width:700px){.theme-ai .ai-limits>div{grid-template-columns:1fr!important;gap:4px}}
+.theme-como .story-technical .story-photo{background:#e8e7df}.theme-como .story-technical figcaption{color:#5d5853}
