@@ -154,7 +154,7 @@
       <figure class="nat-asset-cell nat-asset-story"><figcaption>Story symbol</figcaption><img src="img/nat/story.png" alt="해·달·고양이를 전개한 스토리 심볼 원본"></figure>
       <div class="nat-asset-cell nat-asset-colors"><h3>Color</h3><div class="nat-color-swatches">${b.colors.map(([name,hex])=>`<div><span style="background:${hex}"></span><small>${name}<br>${hex}</small></div>`).join('')}</div></div>
       <div class="nat-asset-cell nat-asset-rules"><h3>Core rules</h3><p class="asset-rule-note">라벨·태그 적용 기준</p><ul>${b.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
-      <div class="nat-credit-split"><div><h3>Brand Direction <span>(실장님)</span></h3><p>${esc(b.direction)}</p></div><div><h3>Visual Design <span>(최혜정)</span></h3><p>${esc(b.visual)}</p></div></div></section>`;
+      <div class="nat-credit-split"><div><h3>Brand Direction <span>(Creative Director)</span></h3><p>${esc(b.direction)}</p></div><div><h3>Visual Design <span>(최혜정)</span></h3><p>${esc(b.visual)}</p></div></div></section>`;
   }
 
   function natCase(){return magazineNat();}
@@ -222,6 +222,7 @@
   function still(ref, caption='', className='') {
     return `<figure class="story-photo ${className}">${asset(ref,caption||'작품 이미지')}${caption?`<figcaption>${esc(caption)}</figcaption>`:''}</figure>`;
   }
+  const sentence=t=>{t=String(t).toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);};
   function storyHeading(title, small='') {
     return `<div class="story-heading"><h2>${title}</h2>${small?`<p>${esc(small)}</p>`:''}</div>`;
   }
@@ -256,7 +257,7 @@
     html+=`<section class="case-section" id="case-diary">${storyHeading('Hotel diary.','2025 SS · 룩북')}${storySpread(['oh/vd25_tube.jpg','oh/vd25_tank.jpg'],['협업 로고 튜브탑 세트','워시드 프린트 탱크 · 레터링 스커트'],'pair')}${storySpread(['oh/vd25_cap_trio.jpg'],['협업 로고 트러커 캡'],'wide')}${storySpread(['oh/vd25_crack_tee.jpg','oh/vd25_lace.jpg'],['크랙 프린트 베이비 티','레이스 트림 베이비 티'],'offset')}${storySpread(['oh/vd25_pants_trio.jpg'],['백포켓 Von Dutch 자수 팬츠'],'wide')}${storySpread(['oh/vd25_beige_pants.jpg'],['백포켓 자수 카고 팬츠 · 베이지'],'quiet')}${storySpread(['oh/vd25_bed_trio.jpg'],['스톤 워싱 그래픽 티'],'wide')}</section>`;
     html+=`<section class="case-section story-collection" id="case-collection">${storyHeading('The collection.','2025 SS')}`;
     for(const [i,s] of p.secs.slice(1).entries()){
-      html+=`<section class="story-product-chapter">${storyHeading(esc(s.t.split(' — ')[0]).toLowerCase(),s.sub)}${storySequence(s.items.map(x=>x[0]),[],'fashion')}</section>`;
+      html+=`<section class="story-product-chapter">${storyHeading(sentence(esc(s.t.split(' — ')[0])),s.sub)}${storySequence(s.items.map(x=>x[0]),[],'fashion')}</section>`;
     }
     html+=`</section>`;
     const q=projects.find(x=>x.id==='oh-vd24');
@@ -266,7 +267,7 @@
       for(const s of q.secs.filter(s=>!/LOOKBOOK/.test(s.t))){
         if(/DETAIL PAGE/.test(s.t)){html+=`<section class="story-product-chapter">${storyHeading('Digital introduction.','상세페이지 인트로 · 레이아웃 보조')}${storySpread(s.items.map(x=>x[0]),[],'quiet')}</section>`;continue;}
         if(s.t==='PROCESS'){html+=`<details class="artwork-details"><summary>작업 과정</summary>${naturalGallery(s.items.map(x=>x[0]),[],'three')}</details>`;continue;}
-        html+=`<section class="story-product-chapter">${storyHeading(esc(s.t.split(' — ')[0]).toLowerCase(),s.sub)}${storySequence(s.items.map(x=>x[0]),[])}</section>`;
+        html+=`<section class="story-product-chapter">${storyHeading(sentence(esc(s.t.split(' — ')[0])),s.sub)}${storySequence(s.items.map(x=>x[0]),[])}</section>`;
       }
       html+=`</section>`;
     }
@@ -285,19 +286,17 @@
     html+=natBookPanels();
     html+=natAssetsBoard();
     html+=`<section class="case-section nat-detail-story">${storySpread(['nat/label_neck_m.jpg','nat/tag_metal_m.jpg'],['넥라벨 적용','금속 태그 시안'],'offset')}<a class="text-link" href="nat.html">N.A.T 브랜드북 전체 보기 ＋</a></section>`;
-    if(data.natRef)html+=`<section class="case-section" id="case-brief">${storyHeading('From brief to output.','받은 무드 → 직접 그린 그래픽 → 규격 가이드')}<p class="nat-ref-note"><strong>참고 자료 · 본인 작업물이 아닙니다.</strong> 아래는 실장님께 받은 27SS 그래픽 무드보드입니다. 이 무드를 바탕으로 직접 레퍼런스를 찾아, 실제 상품으로 구현했을 때 더 좋을 방향으로 교체하거나 새로 개발한 그래픽을 바로 그려 컨펌받았습니다. 사진의 저작권은 각 출처에 있습니다.</p><h3 class="nat-ref-h">27SS 그래픽 무드보드 · 받은 자료</h3>${naturalGallery(data.natRef.mood,[],'three',6,'natmood')}<p class="nat-ref-arrow">↓ 이 무드에서 출발해 직접 개발한 그래픽 · 규격은 <a class="text-link" href="#project/nat-guide">브랜드 가이드라인 ＋</a></p></section>`;
+    if(data.natRef)html+=`<section class="case-section" id="case-brief">${storyHeading('From brief to output.','받은 무드 → 직접 그린 그래픽 → 규격 가이드')}<p class="nat-ref-note"><strong>참고 자료 · 본인 작업물이 아닙니다.</strong> 아래는 디렉터에게 받은 27SS 그래픽 무드보드입니다. 이 무드를 바탕으로 직접 레퍼런스를 찾아, 실제 상품으로 구현했을 때 더 좋을 방향으로 교체하거나 새로 개발한 그래픽을 바로 그려 컨펌받았습니다. 사진의 저작권은 각 출처에 있습니다.</p><h3 class="nat-ref-h">27SS 그래픽 무드보드 · 받은 자료</h3>${naturalGallery(data.natRef.mood,[],'three',6,'natmood')}<p class="nat-ref-arrow">↓ 이 무드에서 출발해 직접 개발한 그래픽 · 규격은 <a class="text-link" href="#project/nat-guide">브랜드 가이드라인 ＋</a></p></section>`;
     html+=`<section class="case-section" id="case-graphics">${storyHeading('Original graphics.')}${storySpread(['nat/sig_crack.jpg','nat/sym_var.jpg'],[],'pair')}<details class="artwork-details"><summary>시즌 그래픽 보기</summary>${(()=>{const extra=data.natRefWork?data.natRefWork.refs:[],ec=data.natRefWork?data.natRefWork.caps:[];const g=p.imgs.filter(r=>typeof r==='string'&&r.startsWith('nat/e/'));return naturalGallery([...extra,...g],[...ec,...g.map(()=>'')],'three',12,'nat-graphics');})()}</details></section>`;
-    html+=`<section class="case-section" id="case-product">${storyHeading('The collection.','2027 SS · 상품 개발 시안')}<p class="nat-origin-note">상품마다 제안 출처를 표기했습니다. <b>본인 제안</b>은 직접 레퍼런스를 찾아 그래픽을 개발한 상품, <b>실장님 레퍼런스 기반 제안</b>은 받은 레퍼런스를 바탕으로 그래픽을 개발한 상품입니다.</p>`;
-    const productBlock=(product)=>`<section class="nat-product-story"><div class="nat-product-caption"><h3>${esc(product.name)}</h3><span>2027 SS · ${product.origin==='ref'?'실장님 레퍼런스 기반 제안':'본인 제안'}</span></div><div class="nat-product-pair">${product.refs.map((r,j)=>still(r,j===0?'Front':'Back')).join('')}</div></section>`;
+    html+=`<section class="case-section" id="case-product">${storyHeading('The collection.','2027 SS · 상품 개발 시안')}<p class="nat-origin-note">상품마다 제안 출처를 표기했습니다. <b>본인 제안</b>은 직접 레퍼런스를 찾아 그래픽을 개발한 상품, <b>디렉터 레퍼런스 기반 제안</b>은 받은 레퍼런스를 바탕으로 그래픽을 개발한 상품입니다.</p>`;
+    const productBlock=(product)=>`<section class="nat-product-story"><div class="nat-product-caption"><h3>${esc(product.name)}</h3><span>2027 SS · ${product.origin==='ref'?'디렉터 레퍼런스 기반 제안':'본인 제안'}</span></div><div class="nat-product-pair">${product.refs.map((r,j)=>still(r,j===0?'Front':'Back')).join('')}</div></section>`;
     const featured=[21,18,28].map(tile=>p.productStories.find(x=>x.tile===tile)).filter(Boolean);
     html+=`<div class="nat-featured-products">${featured.map(productBlock).join('')}</div>`;
     html+=`<div class="nat-group-heading"><h2>NAT. 27SS</h2><p>기획상품 · 반팔 2종</p></div><div class="nat-planning-pair">${p.planningProducts.map((x,i)=>still(x.refs[0],i===0?'A · Now and tomorrow':'B · Wear NOW, Keep for TOMORROW.')).join('')}</div>`;
-    html+=`<section class="nat-women-group"><div class="nat-group-heading"><h2>Women</h2><p>여성전용 · 4 styles</p></div><div class="nat-women-products">${p.productStories.filter(x=>x.group==='women').map(productBlock).join('')}</div></section>`;
-    html+=`<div class="nat-group-heading"><h2>More from the collection.</h2><p>2027 SS · 상품 그래픽</p></div>`;
-    const selected=[8,11,13,16,20,22];
-    html+=p.productStories.filter(x=>selected.includes(x.tile)).map(productBlock).join('');
-    const archive=p.productStories.filter(x=>x.group!=='women'&&![21,18,28,...selected].includes(x.tile));
-    html+=`<details class="artwork-details"><summary>컬렉션 더 보기</summary><div class="nat-archive-products">${archive.map(productBlock).join('')}</div></details></section>`;
+
+    const womenList=p.productStories.filter(x=>x.group==='women');
+    const restList=p.productStories.filter(x=>x.group!=='women'&&![21,18,28].includes(x.tile));
+    html+=`<details class="artwork-details"><summary>컬렉션 더 보기 · 여성 ${womenList.length} · 그 외 ${restList.length}</summary><section class="nat-women-group"><div class="nat-group-heading"><h2>Women</h2><p>여성전용 · ${womenList.length} styles</p></div><div class="nat-women-products">${womenList.map(productBlock).join('')}</div></section><div class="nat-group-heading"><h2>More from the collection.</h2><p>2027 SS · 상품 그래픽</p></div><div class="nat-archive-products">${restList.map(productBlock).join('')}</div></details></section>`;
     html+=`<section class="case-section" id="case-material"><details class="artwork-details"><summary>소재·제작 가이드</summary><div class="nat-wear-story">${storySpread(['ed/nat-wear-1.webp','ed/nat-wear-9.webp'],['AI 착장 시안','AI 착장 시안'],'offset')}</div>${naturalGallery(['nat/c/ai_cat.jpg','nat/c/size.jpg','nat/c/spec.jpg','nat/c/ai_pacman.jpg'],['AI 소재·가공 시안','실제 규격','작업지시서','소재 표현 시안'])}</details></section>${storyCredit(p,'브랜드 그래픽 및 2027 SS 개발 프로젝트. 착장 이미지는 AI 합성 시안입니다.')}`;
     return html+caseFooter('nat');
   }
@@ -311,7 +310,7 @@
     if(p.id==='cmnz')html+=`<section class="case-section case-cover">${storySpread([p.cover,'cm/fw25_lb1.jpg'],[],'offset')}</section>`;
     const renderSec=(s,i)=>{let html='';
       if(s.id==='proposal'){
-        html+=`<section class="case-section"><details class="artwork-details"><summary>레터링 개발 과정</summary>${naturalGallery(s.refs,s.caps)}</details></section>`;return html;
+        html+=`<section class="case-section" id="case-proposal"><details class="artwork-details"><summary>레터링 개발 과정</summary>${naturalGallery(s.refs,s.caps)}</details></section>`;return html;
       }
       const refs=s.refs,caps=s.caps||[];
       const title=s.id==='wear'?'Worn in real life.':s.id==='knit'?'The knit story.':s.id==='poster'?'In store.':s.id==='invitation'?'You’re invited.':s.title;
@@ -333,7 +332,7 @@
       for(const s of other){
         const detail=s.applicationDetails;
         const details=detail?`<div class="cmnz-application-details cmnz-details-${detail.kind}" id="case-${detail.id}">${detail.items.map(([ref,caption],i)=>still(ref,caption,i?'folded-label':'primary-label')).join('')}</div>`:'';
-        html+=`<section class="case-section story-product-chapter">${storyHeading(esc(s.t.split(' — ')[1]||s.t).toLowerCase(),s.sub)}${storySequence(s.items.map(x=>x[0]),[])}${details}</section>`;
+        html+=`<section class="case-section story-product-chapter">${storyHeading(sentence(esc(s.t.split(' — ')[1]||s.t)),s.sub)}${storySequence(s.items.map(x=>x[0]),[])}${details}</section>`;
       }
     }
     ordered.filter(s=>s.after).forEach(s=>{html+=renderSec(s,1);});
@@ -399,7 +398,7 @@
       if(p.id==='eland'&&i===0)continue;
       if(/DETAIL PAGE/.test(s.t)){html+=`<section class="story-product-chapter" id="case-digital-intro">${storyHeading('Digital introduction.','상세페이지 인트로 · 레이아웃 보조')}${storySpread(s.items.map(x=>x[0]),[],'quiet')}</section>`;continue;}
       if(s.t==='PROCESS'){html+=`<details class="artwork-details"><summary>${s.t==='PROCESS'?'작업 과정':'상세페이지 디자인'}</summary>${naturalGallery(s.items.map(x=>x[0]),[],'three')}</details>`;continue;}
-      html+=`<section class="story-product-chapter" id="${/^TRIM/.test(s.t)?'case-trim':'case-s'+p.secs.indexOf(s)}">${storyHeading(esc(s.t),s.sub)}${storySequence(s.items.map(x=>x[0]),p.category==='textile'?s.items.map(x=>x[1]):[])}</section>`;
+      html+=`<section class="story-product-chapter" id="${/^TRIM/.test(s.t)?'case-trim':'case-s'+p.secs.indexOf(s)}">${storyHeading(p.category==='textile'?esc(s.t):sentence(esc(s.t)),s.sub)}${storySequence(s.items.map(x=>x[0]),p.category==='textile'?s.items.map(x=>x[1]):[])}</section>`;
     }
     html+='</section>';
     return html+storyCredit(p)+caseFooter(p.id);
@@ -407,7 +406,7 @@
   function asCase(p){
     const e=window.PORTFOLIO_EDITION.as;
     let html=magazineHeader(p,e.title,'theme-as',e.subtitle);
-    html+=caseNav(e.sections.map(s=>[s.id,s.nav]));
+    html+=caseNav([['cover','브랜드·로고'],['character','캐릭터'],['publication','교재·굿즈'],['series','캠페인'],['motion','영상·설명회'],['data','운영·결과']]);
     for(const s of e.sections){
       const r=s.refs,c=s.caps||[];
       html+=`<section class="case-section story-chapter as-${s.layout}" id="case-${s.id}">${storyHeading(esc(s.title),s.copy)}`;
