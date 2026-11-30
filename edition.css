@@ -860,3 +860,4 @@ html,body{overflow-x:clip}
 .gr-ctl button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid #c9c4b8;display:grid;place-items:center;color:#2b2f38;background:#fff8}
 .gr-ctl button:hover{background:#fff}
 @media (max-width:760px){.g-roll{margin-inline:-20px}.gr-pics{height:46vh}.gr-pics .asset{max-width:84vw}.has-on .gr-pics{height:auto;flex-direction:column;align-items:flex-start}.has-on .gr-art,.has-on .gr-on{height:34vh!important}}
+.is-ghost .gr-on .asset{box-shadow:none;background:transparent}.is-ghost .gr-on .asset img{mix-blend-mode:multiply}
