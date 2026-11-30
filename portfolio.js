@@ -465,6 +465,12 @@
       const i=html.indexOf('</section>');
       html=i>0?html.slice(0,i+10)+sec+html.slice(i+10):html+sec;
     }
+    const mo=data.extraArtMore&&data.extraArtMore[p.id];
+    if(mo&&mo.length){
+      const sec=`<section class="case-section" id="case-artwork-more"><details class="artwork-details"><summary>원본 그래픽 더 보기 · ${mo.length}종 ＋</summary>${graphicRoll(mo.map(x=>({art:x[0],title:x[1]})))}</details></section>`;
+      const j=html.lastIndexOf('<footer class="case-footer">');
+      html=j>0?html.slice(0,j)+sec+html.slice(j):html+sec;
+    }
     return html;
   }
   function magazineCaseInner(p){
