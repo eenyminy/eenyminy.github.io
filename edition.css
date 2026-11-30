@@ -813,3 +813,6 @@ html,body{overflow-x:clip}
 .theme-ai .ai-limits>div{grid-template-columns:190px 1fr!important}.theme-ai .ai-limits dt{white-space:nowrap;font-weight:600;color:#2f2c29}
 @media(max-width:700px){.theme-ai .ai-limits>div{grid-template-columns:1fr!important;gap:4px}}
 .theme-como .story-technical .story-photo{background:#e8e7df}.theme-como .story-technical figcaption{color:#5d5853}
+
+/* NAT guideline */
+.theme-natg{--story-paper:#efede6}.theme-natg .ai-step-label{font:600 12px/1 Pretendard,sans-serif;letter-spacing:.18em;color:#5b3a63;margin:0 0 14px}.theme-natg .story-photo img{box-shadow:0 1px 0 rgba(0,0,0,.06)}
