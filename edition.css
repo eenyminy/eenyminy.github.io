@@ -917,3 +917,17 @@ html,body{overflow-x:clip}
 .work-table th:nth-child(2),.work-table th:nth-child(3){width:auto}
 .work-table td:nth-child(3){font-size:12px;color:#666;word-break:keep-all;max-width:110px}
 }
+.dash-menu{position:sticky;top:65px;z-index:20;display:flex;align-items:center;gap:6px;padding:10px clamp(16px,4vw,48px);background:rgba(247,246,242,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e2dfd7;overflow-x:auto;scrollbar-width:none}
+.dash-menu::-webkit-scrollbar{display:none}
+.dash-menu-k{font:600 11px/1 ui-monospace,monospace;letter-spacing:.08em;color:#8a8c90;margin-right:8px;white-space:nowrap}
+.dash-menu a{flex:0 0 auto;padding:8px 16px;border-radius:999px;font:600 14px Pretendard,sans-serif;color:#2b2f38;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.dash-menu a:hover{border-color:#cfcabd}
+.dash-menu a.on{background:#141f3c;color:#fff}
+.dash-sec-h{margin:56px 0 18px;padding-top:24px;border-top:1px solid #dcd9d0}
+.dash-sec-h h2{font:600 22px/1.2 Archivo,Pretendard,sans-serif;letter-spacing:-.02em;color:#141f3c}
+.dash-sec-h p{font-size:13px;color:#777;margin-top:4px}
+@media (max-width:760px){.dash-menu{top:55px;padding:8px 16px}.dash-menu-k{display:none}.dash-menu a{padding:7px 13px;font-size:13.5px}}
+@media (max-width:760px){
+#project-dialog .case-section:has(> details.artwork-details:only-child){margin-block:20px!important}
+#project-dialog details.artwork-details{margin-top:0!important}
+}

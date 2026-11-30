@@ -193,12 +193,12 @@
     const role=p.role;
     const note=analytics?'공개 랭킹을 분석해 상품 구성·소재·컬러를 제안한 기획 시뮬레이션입니다.':textile?'담당: 텍스타일 패턴 개발과 컬러웨이. 상품 이미지는 패턴의 적용 맥락을 보여주는 기존 자료입니다.':'담당: 상품 그래픽 디자인'+(p.brand.includes('VON DUTCH')?' 및 협업 로고. 상세페이지는 레이아웃 보조 작업입니다.':'.')+' 브랜드 룩북과 상품 사진은 그래픽의 적용 맥락을 보여주는 기존 자료입니다.';
     if(analytics){
-      const D=[['dash26','무신사 전체 랭킹'],['dashod','스포츠·레저'],['dashkids','아동복 29CM·무신사']];
+      const D=[['dash26','무신사 전체'],['dashod','아웃도어'],['dashkids','아동복']];
       const sec=(p.secs||[])[0]||{items:(p.imgs||[]).map(r=>[r,''])};
       const refs=sec.items.map(x=>x[0]),caps=sec.items.map(x=>x[1]);
-      let h=`<div class="case-shell"><div class="case-bar"><button type="button" class="case-back" data-close-case>작업으로 돌아가기</button><a href="#top" class="case-bar-title" data-close-case>eenyminy / MD DASHBOARD</a><button type="button" class="close-button" data-close-case>닫기 <span aria-hidden="true">×</span></button></div><div class="page-width dash-page">`;
-      h+=`<div class="dash-top"><span class="case-kicker">MARKET RESEARCH · AI로 만든 MD 대시보드 3종</span><nav class="dash-switch">${D.map(([id,t])=>`<a href="#project/${id}" class="${id===p.id?'on':''}">${t}</a>`).join('')}</nav><h1 id="case-title" tabindex="-1">${esc(p.title)}</h1><p class="dash-lead">${esc(p.caseMeta?.contribution||'')}</p></div>`;
-      h+=`<section class="case-section" id="case-s0"><div class="dash-roll">${refs.map((r,k)=>`<div class="dash-step"><span class="dash-no">${String(k+1).padStart(2,'0')}</span>${figure(r,caps[k]||'')}</div>`).join('')}</div></section>`;
+      let h=`<div class="case-shell"><div class="case-bar"><button type="button" class="case-back" data-close-case>작업으로 돌아가기</button><a href="#top" class="case-bar-title" data-close-case>eenyminy / MD DASHBOARD</a><button type="button" class="close-button" data-close-case>닫기 <span aria-hidden="true">×</span></button></div><nav class="dash-menu" aria-label="MD 대시보드 선택"><span class="dash-menu-k">MD 대시보드</span>${D.map(([id,t])=>`<a href="#project/${id}" class="${id===p.id?'on':''}"${id===p.id?' aria-current="page"':''}>${t}</a>`).join('')}</nav><div class="page-width dash-page">`;
+      h+=`<div class="dash-top"><span class="case-kicker">MARKET RESEARCH · AI로 만든 MD 대시보드 3종</span><h1 id="case-title" tabindex="-1">${esc(p.title)}</h1><p class="dash-lead">${esc(p.caseMeta?.contribution||'')}</p></div>`;
+      let n=0;(p.secs&&p.secs.length?p.secs:[sec]).forEach((S,si)=>{h+=`<section class="case-section" id="case-s${si}">${si?`<div class="dash-sec-h"><h2>${esc(S.t)}</h2><p>${esc(S.sub||'')}</p></div>`:''}<div class="dash-roll">${S.items.map(([r,c])=>{n++;return `<div class="dash-step"><span class="dash-no">${String(n).padStart(2,'0')}</span>${figure(r,c||'')}</div>`}).join('')}</div></section>`});
       const m=p.caseMeta||{};
       h+=`<dl class="dash-meta">${[['Role',m.role],['Technique',m.technique],['Concept',m.concept],['Data',p.tech]].filter(x=>x[1]).map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl><p class="case-note">${esc(note)} 실제 대시보드는 데이터 용량이 커서 화면 캡처로 소개합니다.</p></div>`;
       return h+caseFooter(p.id);
@@ -348,7 +348,7 @@
     }
     ordered.filter(s=>s.after).forEach(s=>{html+=renderSec(s,1);});
     if(e.appendArchive){
-      for(const s of p.secs.filter(s=>/2025 FW/.test(s.t)))html+=`<section class="case-section" id="case-fw25">${storyHeading('Graffiti lettering.','2025 FW')}${storySequence(s.items.slice(0,6).map(x=>x[0]),[])}<details class="artwork-details"><summary>그래픽 더 보기</summary>${naturalGallery(s.items.slice(6).map(x=>x[0]),[],'three')}</details></section>`;
+      for(const s of p.secs.filter(s=>/2025 FW/.test(s.t)))html+=`<section class="case-section" id="case-fw25">${storyHeading('Graffiti lettering.','2025 FW')}${storySequence(s.items.slice(0,6).map(x=>x[0]),[])}<details class="artwork-details"><summary>그래피티 레터링 상품 더 보기</summary>${naturalGallery(s.items.slice(6).map(x=>x[0]),[],'three')}</details></section>`;
     }
     return html+storyCredit(p,e.note)+caseFooter(p.id);
   }
@@ -467,7 +467,7 @@
     }
     const mo=data.extraArtMore&&data.extraArtMore[p.id];
     if(mo&&mo.length){
-      const sec=`<section class="case-section" id="case-artwork-more"><details class="artwork-details"><summary>원본 그래픽 더 보기 · ${mo.length}종 ＋</summary>${graphicRoll(mo.map(x=>({art:x[0],title:x[1]})))}</details></section>`;
+      const sec=`<section class="case-section" id="case-artwork-more"><details class="artwork-details"><summary>원본 그래픽 더 보기 · ${mo.length}종</summary>${graphicRoll(mo.map(x=>({art:x[0],title:x[1]})))}</details></section>`;
       const j=html.lastIndexOf('<footer class="case-footer">');
       html=j>0?html.slice(0,j)+sec+html.slice(j):html+sec;
     }
