@@ -878,3 +878,12 @@ html,body{overflow-x:clip}
 @media (min-aspect-ratio:16/10){.hs-slide img{object-position:center 8%!important}}
 .hw-row{grid-template-columns:repeat(7,1fr)!important}@media (max-width:1100px) and (min-width:761px){.hw-row{grid-template-columns:repeat(4,1fr)!important}}
 .hw-step b{word-break:keep-all}
+
+.sw-strip{display:block;overflow:hidden;border-radius:8px;scroll-snap-type:none}
+.sw-track{display:flex;width:max-content;animation:swroll 90s linear infinite}
+.sw-strip:hover .sw-track{animation-play-state:paused}
+.sw-strip img{height:210px!important;width:210px!important;border-radius:0!important;object-fit:cover;flex:0 0 auto}
+.tx-row:nth-child(odd) .sw-track{animation-direction:reverse}
+@keyframes swroll{to{transform:translateX(-50%)}}
+@media (max-width:760px){.sw-strip{margin:0 -20px;border-radius:0}.sw-strip img{height:150px!important;width:150px!important}}
+@media (prefers-reduced-motion:reduce){.sw-track{animation:none}.sw-strip{overflow-x:auto}}
