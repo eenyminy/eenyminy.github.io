@@ -447,6 +447,16 @@
     return html+storyCredit(p,e.note)+caseFooter(p.id);
   }
   function magazineCase(p){
+    let html=magazineCaseInner(p);
+    const ex=data.extraArt&&data.extraArt[p.id];
+    if(ex&&ex.length){
+      const sec=`<section class="case-section" id="case-artwork">${storyHeading('Artwork archive.','실제 작업 원본(AI 파일) '+ex.length+'종 · 옆으로 넘겨 보세요')}${graphicRoll(ex.map(x=>({art:x[0],title:x[1]})))}</section>`;
+      const i=html.indexOf('</section>');
+      html=i>0?html.slice(0,i+10)+sec+html.slice(i+10):html+sec;
+    }
+    return html;
+  }
+  function magazineCaseInner(p){
     if(p.id==='as')return asCase(p);
     if(p.id==='oh-vd')return hotelCase(p);
     if(p.brand==='GOLA')return golaCase(p);
