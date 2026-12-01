@@ -985,3 +985,4 @@ html,body{overflow-x:clip}
 
 .nat-lb-logo{display:block;width:min(560px,80%);height:auto!important;margin:0 0 36px}
 @media (max-width:760px){.nat-lb-logo{width:88%;margin-bottom:24px}}
+.nat-head-logo{display:block;width:min(620px,100%);height:auto!important;margin:6px 0 4px}

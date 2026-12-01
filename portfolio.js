@@ -292,7 +292,7 @@
   }
   function magazineNat(){
     const p=projects.find(p=>p.id==='nat');
-    let html=magazineHeader(p,'N.A.T','theme-nat','Brand assets · 2027 SS');
+    let html=magazineHeader(p,'<img class="nat-head-logo" src="img/nat/lb/logo_sym.png" alt="N.A.T — NOW AND TOMORROW" width="1018" height="120">','theme-nat','Brand assets · 2027 SS');
     html+=caseNav([['identity','Brandbook'],['system','Labels'],['assets','Brand assets'],['brief','Brief'],['graphics','Graphics'],['product','Collection'],['lookbook','Lookbook'],['material','Material']]);
     html+=natBookPanels();
     html+=natAssetsBoard();
