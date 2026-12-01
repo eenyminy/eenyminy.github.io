@@ -293,7 +293,7 @@
   function magazineNat(){
     const p=projects.find(p=>p.id==='nat');
     let html=magazineHeader(p,'N.A.T','theme-nat','Brand assets · 2027 SS');
-    html+=caseNav([['identity','Brandbook'],['system','Labels'],['assets','Brand assets'],['brief','Brief'],['graphics','Graphics'],['product','Collection'],['material','Material']]);
+    html+=caseNav([['identity','Brandbook'],['system','Labels'],['assets','Brand assets'],['brief','Brief'],['graphics','Graphics'],['product','Collection'],['lookbook','Lookbook'],['material','Material']]);
     html+=natBookPanels();
     html+=natAssetsBoard();
     html+=`<section class="case-section nat-detail-story">${storySpread(['nat/label_neck_m.jpg','nat/tag_metal_m.jpg'],['넥라벨 적용','금속 태그 시안'],'offset')}<a class="text-link" href="nat.html">N.A.T 브랜드북 전체 보기 ＋</a></section>`;
@@ -308,6 +308,7 @@
     const womenList=p.productStories.filter(x=>x.group==='women');
     const restList=p.productStories.filter(x=>x.group!=='women'&&![21,18,28].includes(x.tile));
     html+=`<details class="artwork-details"><summary>컬렉션 더 보기 · 여성 ${womenList.length} · 그 외 ${restList.length}</summary><section class="nat-women-group"><div class="nat-group-heading"><h2>Women</h2><p>여성전용 · ${womenList.length} styles</p></div><div class="nat-women-products">${womenList.map(productBlock).join('')}</div></section><div class="nat-group-heading"><h2>More from the collection.</h2><p>2027 SS · 상품 그래픽</p></div><div class="nat-archive-products">${restList.map(productBlock).join('')}</div></details></section>`;
+    html+=`<section class="case-section nat-lookbook" id="case-lookbook"><img class="nat-lb-logo" src="img/nat/lb/logo.png" alt="NOW AND TOMORROW — Wear NOW, Keep for TOMORROW." width="1600" height="308">${storyHeading('Worn, then styled.','2027 SS 화보 · 직접 그린 NAT.gallery 그래픽을 래글런 롱슬리브에 올리고, 같은 공간에서 착장·디테일·플랫레이까지 이어 찍었어요 (AI 화보)')}${storySpread(['nat/lb/spread.jpg'],['백 그래픽 · 컬러웨이 2종'],'wide')}${storySpread(['nat/lb/front.jpg','nat/lb/back.jpg'],['정면 착장','뒤돌아본 컷 · 백 그래픽'],'pair')}<p class="aiw-note">인물·공간은 AI 생성 이미지이며, 그래픽은 직접 작업한 원본입니다.</p></section>`;
     html+=`<section class="case-section" id="case-material"><details class="artwork-details"><summary>소재·제작 가이드</summary><div class="nat-wear-story">${storySpread(['ed/nat-wear-1.webp','ed/nat-wear-9.webp'],['AI 착장 시안','AI 착장 시안'],'offset')}</div>${naturalGallery(['nat/c/ai_cat.jpg','nat/c/size.jpg','nat/c/spec.jpg','nat/c/ai_pacman.jpg'],['AI 소재·가공 시안','실제 규격','작업지시서','소재 표현 시안'])}</details></section>${storyCredit(p,'브랜드 그래픽 및 2027 SS 개발 프로젝트. 착장 이미지는 AI 합성 시안입니다.')}`;
     return html+caseFooter('nat');
   }
@@ -700,11 +701,11 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
 (function(){
   const bar=document.getElementById('chap-tabs');if(!bar)return;
   const SUB={
-    brand:[['#project/nat','Brand Identity'],['#project/nat/system','Label System'],['#project/nat-guide','Brand Guidelines'],['#project/nat/graphics','Season Graphics']],
+    brand:[['#project/nat','Brand Identity'],['#project/nat/system','Label System'],['#project/nat-guide','Brand Guidelines'],['#project/nat/graphics','Season Graphics'],['#project/nat/lookbook','27SS Lookbook']],
     research:[['#project/dash26','무신사 전체'],['#project/dashod','아웃도어'],['#project/dashkids','아동복']],
     season:[['#project/oh-ss','오디너리홀리데이 25SS'],['#project/oh-fw','오디너리홀리데이 25FW'],['#project/op-ss','오션퍼시픽'],['#project/cmnz','코모니노즈'],['#project/ninoz-27','니노즈 27SS'],['#project/gola-w24','GOLA'],['#project/oh-vd','OH × Von Dutch'],['#project/oh-label','라벨·택']],
     touch:[['#project/ee-open','EE 매장 포스터'],['#project/lilcherry','릴체리 팝업'],['#project/oh-invite','오디너리 하우스 초대장']],
-    ai:[['#project/ai','AI 모델 캐스팅북'],['#project/ai-work','AI × 그래픽 워크플로우']],
+    ai:[['#project/ai','AI 모델 캐스팅북'],['#project/nat/lookbook','N.A.T 27SS AI 화보'],['#project/ai-work','AI × 그래픽 워크플로우']],
     textile:[['#project/texworld','텍스월드 2022—2024'],['#project/eland','이랜드월드 2018—2020'],['#project/silknavi','실크나비 2013—2017']],
     bx:[['#project/as','AS 과학전문학원'],['#project/eenyminy/system','포트폴리오 사이트']]
   };
