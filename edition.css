@@ -1030,3 +1030,19 @@ html,body{overflow-x:clip}
 @media (max-width:760px){.konny-band{padding:36px 0;margin:-28px 0 32px}.kb-in{grid-template-columns:1fr;gap:20px}.kb-mark{width:96px}.kb-list{grid-template-columns:1fr}}
 body.hero-light .hs-dots button{border-color:rgba(26,26,26,.55);box-shadow:none}
 body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
+
+/* musinsa (only with ?for=musinsa) */
+.mus-band{background:#111;color:#fff;padding:56px 0;margin:-40px 0 48px}
+.mus-band .kicker{font-size:11px;letter-spacing:.14em;color:rgba(255,255,255,.6)}
+.mus-band h2{font:700 clamp(26px,3vw,40px)/1.2 Pretendard,sans-serif;letter-spacing:-.03em;margin:10px 0 10px}
+.mus-band h2 em{font-style:normal;color:rgba(255,255,255,.55)}
+.mus-band p{color:rgba(255,255,255,.75);line-height:1.7;max-width:640px;margin:0 0 26px}
+.mus-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.mus-cards a{color:#fff;text-decoration:none;display:flex;flex-direction:column;gap:6px}
+.mus-cards img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;display:block;border-radius:6px;transition:transform .35s}
+.mus-cards a:hover img{transform:scale(1.02)}
+.mus-cards small{font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.55);margin-top:6px}
+.mus-cards b{font-size:14px;font-weight:600;line-height:1.4}
+@media (max-width:760px){.mus-band{padding:36px 0;margin:-28px 0 32px}.mus-cards{grid-template-columns:1fr 1fr;gap:12px}}
+.mus-band{margin:0 0 48px;padding-top:64px}
+@media (max-width:760px){.mus-band{margin:0 0 32px;padding-top:40px}}
