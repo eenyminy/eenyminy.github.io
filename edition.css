@@ -1053,3 +1053,11 @@ body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
 .kb-wm small{font-size:11px;letter-spacing:.08em;color:#9a8c7c}
 @media (max-width:1100px){.kb-list{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.kb-list{grid-template-columns:1fr}.kb-wm{padding:18px 16px 10px}}
+
+.kb-shots{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.kb-shots figure{margin:0;background:#fffdf8;border:1px solid #e6ddd0;border-radius:14px;overflow:hidden}
+.kb-shots img{width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover;display:block}
+.kb-shots figure:last-child img{object-position:50% 40%}
+.kb-shots figcaption{font-size:13px;color:#5a5146;padding:12px 16px;line-height:1.5}
+.kb-shots figcaption i{font-style:normal;font-size:10px;letter-spacing:.08em;color:#9a8c7c;border:1px solid #d9cfc1;border-radius:99px;padding:1px 7px;margin-left:4px;white-space:nowrap}
+@media (max-width:760px){.kb-shots{grid-template-columns:1fr}}
