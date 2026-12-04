@@ -1084,3 +1084,4 @@ body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
 
 .kb-gfx-grid{grid-template-columns:repeat(3,1fr)}@media (max-width:760px){.kb-gfx-grid{grid-template-columns:repeat(2,1fr)}}
 .kb-shots{grid-template-columns:repeat(3,1fr)}.kb-shots figure.kb-wide{grid-column:1/-1}.kb-shots figure.kb-wide img{aspect-ratio:auto;object-fit:contain}.kb-shots figure:nth-child(3) img{object-position:50% 35%}@media (max-width:760px){.kb-shots{grid-template-columns:1fr}}
+.kb-shots figure.kb-span2{grid-column:span 2}.kb-shots figure.kb-span2 img{aspect-ratio:8/3}.kb-shots figure:nth-child(5) img{object-position:50% 35%}@media (max-width:760px){.kb-shots figure.kb-span2{grid-column:auto}}
