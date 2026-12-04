@@ -5,14 +5,15 @@ body{font-family:Pretendard,-apple-system,sans-serif;color:#111;background:#fff;
 img{display:block;max-width:100%}
 .w{max-width:1180px;margin:0 auto;padding:0 40px}
 .k{display:block;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#888;margin-bottom:14px}
-.top{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;padding:16px 24px;font-family:Archivo;font-size:11px;letter-spacing:.16em;color:#fff;mix-blend-mode:difference}
-.top a{color:#fff;text-decoration:none}
+.top{position:sticky;top:0;z-index:9;display:flex;justify-content:space-between;align-items:center;height:48px;padding:0 24px;font-family:Archivo;font-size:11px;letter-spacing:.16em;color:#111;background:rgba(255,255,255,.96);border-bottom:1px solid #eee}
+.top a{color:#111;text-decoration:none}
+@media(max-width:760px){.top{padding:0 16px;font-size:10px;letter-spacing:.1em}.top span{display:none}}
 /* cover: big type on photo */
-.cv{position:relative;height:100vh;min-height:560px;max-height:980px;overflow:hidden;color:#fff;background:#222}
+.cv{position:relative;height:calc(100vh - 48px);min-height:560px;max-height:980px;overflow:hidden;color:#fff;background:#222}
 .cv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cv:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.28),rgba(0,0,0,0) 45%)}
 .cv.lt:after{background:linear-gradient(180deg,rgba(0,0,0,.18),rgba(0,0,0,0) 40%)}
-.cvt{position:absolute;left:40px;top:90px;z-index:2;max-width:80%}
+.cvt{position:absolute;left:40px;top:56px;z-index:2;max-width:80%}
 .cvt .k{color:rgba(255,255,255,.85)}
 .cv h1,.cv h2{font-family:Archivo,sans-serif;font-weight:700;font-size:clamp(52px,9vw,128px);line-height:.92;letter-spacing:-.045em;text-transform:uppercase}
 .cv.in h1{text-transform:none;letter-spacing:-.04em}
@@ -67,7 +68,7 @@ img{display:block;max-width:100%}
 .why .ct{margin-top:50px;display:flex;gap:24px;align-items:center;flex-wrap:wrap}.why .ct a{background:#111;color:#fff;text-decoration:none;padding:14px 26px;font-size:14px}.why .ct span{color:#666;font-size:14px}
 .ft{padding:40px;text-align:center}.ft a{color:#111;font-size:14px}
 @media(max-width:760px){
-.w{padding:0 20px}.cvt{left:20px;top:76px;max-width:92%}.cv{height:88vh}
+.w{padding:0 20px}.cvt{left:20px;top:36px;max-width:92%}.cv{height:88vh}
 .cv h1,.cv h2{font-size:clamp(44px,13vw,64px)}
 .tx{padding:64px 0 56px}.tb{grid-template-columns:1fr;gap:28px}.tb p{font-size:15px}
 .ch{padding:90px 0 44px}.ch .n{font-size:64px}
