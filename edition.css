@@ -1080,3 +1080,4 @@ body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
 @media (max-width:760px){.kb-gfx-grid{grid-template-columns:repeat(2,1fr);gap:8px}}
 .kb-gfx{grid-column:1/-1}
 .kb-gfx-grid img{aspect-ratio:4/3}.kb-gfx-grid img.ct{object-fit:contain;background:#fff;padding:8px}
+.kb-gfx-grid img.ct.dk{background:#141414;padding:0}
