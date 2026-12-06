@@ -731,6 +731,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
     sub.classList.add('show');sub.scrollLeft=0;sub.classList.toggle('pg',k==='pages');const sc=bar.querySelector('.ct-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:head.offsetLeft-(sc.clientWidth-head.offsetWidth)/2,behavior:'smooth'});Object.entries(TT).forEach(([kk,a])=>a.classList.toggle('open',kk===k));a11y()}
   Object.entries(TT).forEach(([k,a])=>a.addEventListener('click',e=>{e.preventDefault();if(!SUB[k]){close();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'});return}open===k?close():show(k)}));
   sub.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');close();if(h.startsWith('#project')||h.charAt(0)!=='#')return;e.preventDefault();const el=document.getElementById(h.slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'})});
+  bar.querySelector('.ct-scroll').insertAdjacentHTML('beforebegin',`<a class="ct-go" href="${MODE==='konny'?'konny.html':'musinsa.html'}">${MODE==='konny'?'코니 지원용':'무신사 지원용'} <i aria-hidden="true">→</i></a>`);
   document.addEventListener('click',e=>{if(open&&!bar.contains(e.target))close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
   a11y();
