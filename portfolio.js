@@ -647,7 +647,7 @@ tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidt
 ['touchstart','pointerdown'].forEach(ev=>tr.addEventListener(ev,()=>{busy=1;clearInterval(t)},{passive:true}));
 ['touchend','pointerup','mouseleave'].forEach(ev=>tr.addEventListener(ev,()=>{busy=0;start()},{passive:true}));
 addEventListener('resize',()=>tr.scrollTo({left:i*tr.clientWidth}));
-mark(0);start();if(!rm)setTimeout(()=>{if(!busy&&i===0){go(1);start()}},2600);})();
+mark(0);start();})();
 
 document.addEventListener('click',e=>{const b=e.target.closest('.nlb');if(!b)return;const on=b.classList.toggle('is-on');b.setAttribute('aria-pressed',on);b.classList.remove('fx');void b.offsetWidth;b.classList.add('fx');});
 
