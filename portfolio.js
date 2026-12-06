@@ -511,7 +511,15 @@
     return html+`<footer class="case-footer"><button type="button" class="case-list-back" data-close-case>돌아가기</button><a class="text-link" href="#all-work" data-filter-jump="all">전체 프로젝트 보기 <span aria-hidden="true">＋</span></a></footer></div></div>`;
   }
 
-  function showRoute() {
+  const CAP_RULE={dropAll:['oh-fw','oh-ss','oh-vd','texworld','eland','silknavi'],
+keep:{cmnz:['니트 부위별 그래픽 원본','후속 코위찬 리디자인 · 원본 도안','가죽택 원본','접이식 가죽 라벨 · 타공','데님 라벨 · 원본 그래픽','초어 데님 자켓 · 라벨 적용'],
+'op-ss':['스켈레톤 서퍼 · 원본 그래픽','컬러 서퍼 · 원본 그래픽','Ocean Pacific 고딕 레터링 · 원본','OP 핸드 레터링 로고 · 원본','최종 심볼 · 브랜드 택 · 라벨 사양','등판 자수 적용'],
+lilcherry:['원본 제안서 · 레터링 개발 (참고 이미지 포함)','원본 제안서 · 의상 적용 디자인'],
+'ee-open':['브랜드별 가격택 현황 조사','변경 도안 · 의류 7×7cm / 잡화 6×6cm','실사이즈 도안 · 먹박 형압 · 반누보 화이트 · 공통 끈','동부산점 · 실제 설치'],
+as:['명함 앞·뒤 (이름·연락처 가림)','학생(교복) 버전 · 47컷 캐릭터 시트','실험복 버전 + 공용 컷','핫팩 · 앞면 (연락처 가림)','맘카페 연재 16편 대표 썸네일 · 조회수 2026.11.26 기준','키링 자수 원고']},
+drop:{nat:['Symbol','Signature','Story symbol','Front','Back','백 그래픽 · 컬러웨이 2종']}};
+  function stripCaps(id){const root=$('case-content');if(!root)return;root.querySelectorAll('figure figcaption').forEach(c=>{const t=c.textContent.trim();let rm=false;if(CAP_RULE.dropAll.includes(id))rm=true;else if(CAP_RULE.keep[id])rm=!CAP_RULE.keep[id].includes(t);else if(CAP_RULE.drop[id])rm=CAP_RULE.drop[id].includes(t);if(rm)c.remove();});}
+    function showRoute() {
     const match=location.hash.match(/^#(project|model)\/([\w-]+)(?:\/([\w-]+))?$/);
     if(!match){closeDialog(false);return;}
     const type=match[1], id=['gola-a24','gola','gola-ss'].includes(match[2])?'gola-w24':match[2]==='oh-vd24'?'oh-vd':match[2], sub=match[2]==='gola'?'halftone':match[2]==='gola-a24'?'campaign':match[2]==='oh-vd24'?'pink':match[2]==='gola-ss'?'ss':match[3];
@@ -523,7 +531,7 @@
     if(type==='project'&&!['ai','eenyminy'].includes(id)&&!p){history.replaceState(null,'','#work');closeDialog(false);return;}
     if(!projectDialog.open){savedY=window.scrollY;opener=document.activeElement;homeHash=history.state?.homeHash||'#work';}
     activeRoute=`${type}/${id}`;gallery=[];
-    $('case-content').innerHTML=type==='model'?modelCase(id.toUpperCase()):id==='nat'?natCase():id==='ai'?aiOverview():id==='eenyminy'?brandIntroduction():magazineCase(p);
+    $('case-content').innerHTML=type==='model'?modelCase(id.toUpperCase()):id==='nat'?natCase():id==='ai'?aiOverview():id==='eenyminy'?brandIntroduction():magazineCase(p);stripCaps(id);
     if(!projectDialog.open)projectDialog.showModal();
     document.body.style.overflow='hidden';
     projectDialog.scrollTo({top:0,behavior:"instant"});
