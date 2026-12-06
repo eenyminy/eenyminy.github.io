@@ -638,15 +638,16 @@ drop:{nat:['Symbol','Signature','Story symbol','Front','Back','백 그래픽 · 
 (function(){const r=document.getElementById('hero-slider');if(!r)return;const tr=r.querySelector('.hs-track'),s=[...r.querySelectorAll('.hs-slide')],d=r.querySelector('.hs-dots'),n=s.length;let i=0,t,busy=0;
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 s.forEach((_,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-label',`${k+1}번째 화보`);b.onclick=()=>{go(k);start()};d.appendChild(b)});
+const cnt=document.createElement('span');cnt.className='hs-count';cnt.innerHTML='1 / '+n+' <b>넘겨 보기 →</b>';cnt.onclick=e=>{e.preventDefault();go(i+1);start()};d.appendChild(cnt);
 ['prev','next'].forEach(w=>{const b=document.createElement('button');b.type='button';b.className='hs-arrow hs-'+w;b.setAttribute('aria-label',w==='prev'?'이전 화보':'다음 화보');b.innerHTML='<svg viewBox="0 0 24 24"><path d="'+(w==='prev'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')+'" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';b.onclick=e=>{e.preventDefault();go((i+(w==='prev'?-1:1)+n)%n);start()};r.appendChild(b)});
-function mark(k){i=k;s.forEach((sl,j)=>sl.classList.toggle('is-active',j===i));document.body.classList.toggle('hero-light',!!s[i].dataset.light);[...d.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i))}
+function mark(k){i=k;s.forEach((sl,j)=>sl.classList.toggle('is-active',j===i));document.body.classList.toggle('hero-light',!!s[i].dataset.light);[...d.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));if(cnt)cnt.firstChild.textContent=(i+1)+' / '+n+' '}
 function go(k){k=(k+n)%n;mark(k);tr.scrollTo({left:k*tr.clientWidth,behavior:rm?'auto':'smooth'})}
 function start(){clearInterval(t);if(rm)return;t=setInterval(()=>{if(!busy)go(i+1)},5500)}
 tr.addEventListener('scroll',()=>{const k=Math.round(tr.scrollLeft/tr.clientWidth);if(k!==i&&k>=0&&k<n)mark(k)},{passive:true});
 ['touchstart','pointerdown'].forEach(ev=>tr.addEventListener(ev,()=>{busy=1;clearInterval(t)},{passive:true}));
 ['touchend','pointerup','mouseleave'].forEach(ev=>tr.addEventListener(ev,()=>{busy=0;start()},{passive:true}));
 addEventListener('resize',()=>tr.scrollTo({left:i*tr.clientWidth}));
-mark(0);start();})();
+mark(0);start();if(!rm)setTimeout(()=>{if(!busy&&i===0){go(1);start()}},2600);})();
 
 document.addEventListener('click',e=>{const b=e.target.closest('.nlb');if(!b)return;const on=b.classList.toggle('is-on');b.setAttribute('aria-pressed',on);b.classList.remove('fx');void b.offsetWidth;b.classList.add('fx');});
 

@@ -1124,3 +1124,9 @@ body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
 .af-t h3{font:700 clamp(24px,3vw,38px)/1.25 Pretendard,sans-serif;color:#fff;margin:16px 0 18px;letter-spacing:-.03em;word-break:keep-all}
 .af-t p{color:#d7d9de;font-size:16px;line-height:1.85;word-break:keep-all;max-width:480px;margin:0 0 26px}
 @media(max-width:760px){.ai-film{grid-template-columns:1fr;gap:24px}.af-t p{font-size:15px}}
+
+.hs-dots{align-items:center}
+.hs-count{margin-left:8px;font:500 12px/1 Pretendard,sans-serif;color:#fff;white-space:nowrap;cursor:pointer;text-shadow:0 0 4px rgba(0,0,0,.45);letter-spacing:.01em}
+.hs-count b{font-weight:600;margin-left:4px}
+body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
+@media(max-width:760px){.hs-dots{gap:7px!important;flex-wrap:wrap;row-gap:12px;max-width:calc(100% - 40px)}.hs-count{flex-basis:100%;margin-left:0;font-size:13px}}
