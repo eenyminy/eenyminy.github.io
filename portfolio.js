@@ -719,16 +719,18 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
     bx:[['#project/as','AS 과학전문학원'],['#project/eenyminy/system','포트폴리오 사이트']]
   };
   SUB.trim=SUB.season;
+  const MODE=/[?&]for=konny(&|$)/.test(location.search)?'konny':/[?&]for=musinsa(&|$)/.test(location.search)?'musinsa':'';const QS=MODE?'?for='+MODE:'';
+  SUB.pages=[MODE==='konny'?['konny.html','코니 아이디어 보드']:['musinsa.html','무신사 포트폴리오'],[(MODE==='konny'?'konny.html':'musinsa.html')+'#film','브랜드 필름'],['nat.html'+QS,'N.A.T 브랜드북'],['#project/ai','AI 모델 캐스팅북'],['#all-work','전체 작업 목록'],['#project/eenyminy/designer','디자이너 소개']];
   const sub=document.createElement('div');sub.className='ct-sub';sub.setAttribute('aria-label','하위 메뉴');bar.appendChild(sub);
   const TT={};[...bar.querySelectorAll('.ct-scroll a')].forEach(a=>TT[a.dataset.t]=a);
   let open='';
   function close(){open='';sub.classList.remove('show');Object.values(TT).forEach(a=>a.classList.remove('open'));a11y()}
   function a11y(){Object.entries(TT).forEach(([k,a])=>a.setAttribute('aria-expanded',k===open?'true':'false'))}
   function show(k){const L=SUB[k]||[];open=k;const head=TT[k];
-    sub.innerHTML=`<a class="ct-sub-go" href="${head.getAttribute('href')}">${head.textContent.replace(/^\d+/,'').trim()} 전체 보기 ↓</a>`+L.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
-    sub.classList.add('show');sub.scrollLeft=0;const sc=bar.querySelector('.ct-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:head.offsetLeft-(sc.clientWidth-head.offsetWidth)/2,behavior:'smooth'});Object.entries(TT).forEach(([kk,a])=>a.classList.toggle('open',kk===k));a11y()}
+    sub.innerHTML=(k==='pages'?'':`<a class="ct-sub-go" href="${head.getAttribute('href')}">${head.textContent.replace(/^\d+/,'').trim()} 전체 보기 ↓</a>`)+L.map(([h,t])=>`<a href="${h}">${t}</a>`).join('');
+    sub.classList.add('show');sub.scrollLeft=0;sub.classList.toggle('pg',k==='pages');const sc=bar.querySelector('.ct-scroll');if(sc.scrollWidth>sc.clientWidth)sc.scrollTo({left:head.offsetLeft-(sc.clientWidth-head.offsetWidth)/2,behavior:'smooth'});Object.entries(TT).forEach(([kk,a])=>a.classList.toggle('open',kk===k));a11y()}
   Object.entries(TT).forEach(([k,a])=>a.addEventListener('click',e=>{e.preventDefault();if(!SUB[k]){close();const el=document.getElementById(a.getAttribute('href').slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'});return}open===k?close():show(k)}));
-  sub.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');close();if(h.startsWith('#project'))return;e.preventDefault();const el=document.getElementById(h.slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'})});
+  sub.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;const h=a.getAttribute('href');close();if(h.startsWith('#project')||h.charAt(0)!=='#')return;e.preventDefault();const el=document.getElementById(h.slice(1));if(el)scrollTo({top:el.getBoundingClientRect().top+scrollY-bar.offsetHeight-8,behavior:'smooth'})});
   document.addEventListener('click',e=>{if(open&&!bar.contains(e.target))close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open)close()});
   a11y();
