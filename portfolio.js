@@ -391,7 +391,7 @@
   }
   function graphicRoll(items){
     const btn=(ref,cls,cap)=>{const i=gallery.push({ref,caption:cap})-1;return `<button type="button" class="image-button ${cls}" data-lightbox="${i}" aria-label="${esc(cap||'그래픽')} 확대 보기">${asset(ref,cap||'그래픽')}</button>`;};
-    return `<div class="g-roll"><div class="gr-track">${items.map(it=>`<figure class="gr-item${it.on?' has-on':''}${it.ghost?' is-ghost':''}"><div class="gr-pics">${btn(it.art,'gr-art',it.sub||it.title)}${it.on?btn(it.on,'gr-on',(it.title||'')+' · 적용'):''}</div>${it.title||it.sub?`<figcaption>${it.title?`<b>${esc(it.title)}</b>`:''}${it.sub?`<em>${esc(it.sub)}</em>`:''}</figcaption>`:''}</figure>`).join('')}</div><div class="gr-ctl"><button type="button" class="gr-prev" aria-label="이전">←</button><button type="button" class="gr-next" aria-label="다음">→</button><span>옆으로 넘겨 보세요</span></div></div>`;
+    return `<div class="g-roll"><div class="gr-track">${items.map(it=>`<figure class="gr-item${it.on?' has-on':''}${it.ghost?' is-ghost':''}"><div class="gr-pics">${btn(it.art,'gr-art',it.sub||it.title)}${it.on?btn(it.on,'gr-on',(it.title||'')+' · 적용'):''}</div></figure>`).join('')}</div><div class="gr-ctl"><button type="button" class="gr-prev" aria-label="이전">←</button><button type="button" class="gr-next" aria-label="다음">→</button><span>옆으로 넘겨 보세요</span></div></div>`;
   }
   const rollOn={'oh/ss25_lace_art.jpg':'oh/ss25hd/lace_white.jpg','oh/ss25_doesnt_art.jpg':'oh/ss25hd/doesnt_pair.jpg','oh/ss25_logoscript_art.jpg':'oh/ss25hd/logoscript_polo.jpg'};
   function artRollItems(p){
