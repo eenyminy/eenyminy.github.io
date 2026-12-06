@@ -1111,3 +1111,7 @@ body.hero-light .hs-dots button[aria-selected="true"]{background:#1a1a1a}
 .ai-lb-tx p{opacity:.8;line-height:1.85;margin-bottom:22px;word-break:keep-all}
 .ai-lb-tx dl{display:grid;grid-template-columns:52px 1fr;gap:10px 14px;font-size:14px;margin-bottom:24px;border-top:1px solid rgba(255,255,255,.18);padding-top:16px}.ai-lb-tx dt{opacity:.55}.ai-lb-tx dd{margin:0;opacity:.9;word-break:keep-all}
 @media(max-width:760px){.ai-lb{grid-template-columns:1fr;gap:22px;margin-bottom:48px}}
+
+.hs-ai{position:absolute;z-index:3;right:clamp(20px,5vw,80px);top:112px;font-style:normal;font:500 11px/1 Pretendard,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:999px;pointer-events:none}
+.hs-core.hs-film .hs-go{display:inline-block}
+@media(max-width:760px){.hs-ai{right:14px;top:auto;bottom:16px;font-size:10.5px;padding:5px 9px}}
