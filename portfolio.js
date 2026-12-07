@@ -720,7 +720,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
   };
   SUB.trim=SUB.season;
   const MODE=/[?&]for=konny(&|$)/.test(location.search)?'konny':/[?&]for=musinsa(&|$)/.test(location.search)?'musinsa':'';const QS=MODE?'?for='+MODE:'';
-  SUB.pages=[MODE==='konny'?['konny.html','코니 아이디어 보드']:['musinsa.html','무신사 포트폴리오'],[(MODE==='konny'?'konny.html':'musinsa.html')+'#film','브랜드 필름'],['nat.html'+QS,'N.A.T 브랜드북'],['#project/ai','AI 모델 캐스팅북'],['#all-work','전체 작업 목록'],['#project/eenyminy/designer','디자이너 소개'],['pdf/CHOI_HYEJUNG_'+(MODE==='konny'?'KONNY':'MUSINSA')+'_Portfolio.pdf','PDF 포트폴리오']];
+  SUB.pages=[MODE==='konny'?['konny.html','코니 아이디어 보드']:['musinsa.html','무신사 포트폴리오'],...(MODE==='konny'?[]:[['musinsa.html#results','판매 성과']]),[(MODE==='konny'?'konny.html':'musinsa.html')+'#film','브랜드 필름'],['nat.html'+QS,'N.A.T 브랜드북'],['#project/ai','AI 모델 캐스팅북'],['#all-work','전체 작업 목록'],['#project/eenyminy/designer','디자이너 소개'],['pdf/CHOI_HYEJUNG_'+(MODE==='konny'?'KONNY':'MUSINSA')+'_Portfolio.pdf','PDF 포트폴리오']];
   const sub=document.createElement('div');sub.className='ct-sub';sub.setAttribute('aria-label','하위 메뉴');bar.appendChild(sub);
   const TT={};[...bar.querySelectorAll('.ct-scroll a')].forEach(a=>TT[a.dataset.t]=a);
   let open='';
