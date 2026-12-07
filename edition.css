@@ -1150,3 +1150,4 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 .sr td{white-space:nowrap}.sr td:first-child{white-space:normal;padding-right:8px}
 @media(max-width:760px){.sr td+td{padding-left:10px}}
 .sr td:first-child{word-break:keep-all}@media(max-width:760px){.sr .w1{display:block;font-size:11px;font-weight:600}}
+.sr li span{word-break:keep-all}
