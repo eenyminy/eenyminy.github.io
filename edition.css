@@ -1148,3 +1148,5 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 .sr-n{font-size:12.5px;line-height:1.75;color:#6b7183;margin:16px 0 0;word-break:keep-all}.sr-src{font-size:12px;line-height:1.8;color:#7a8092;margin:20px 0 0;word-break:keep-all}
 @media(max-width:760px){.sr{margin-top:48px;padding-top:32px}.sr-g{grid-template-columns:1fr}.sr-c{padding:22px 18px 18px;border-radius:18px}.sr table{font-size:13px}.sr li b{flex-basis:76px;font-size:27px}.sr-h p{font-size:14px}}
 .sr td{white-space:nowrap}.sr td:first-child{white-space:normal;padding-right:8px}
+@media(max-width:760px){.sr td+td{padding-left:10px}}
+.sr td:first-child{word-break:keep-all}@media(max-width:760px){.sr .w1{display:block;font-size:11px;font-weight:600}}
