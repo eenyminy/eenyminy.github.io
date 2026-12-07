@@ -712,7 +712,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
   const SUB={
     brand:[['#project/nat','Brand Identity'],['#project/nat/system','Label System'],['#project/nat-guide','Brand Guidelines'],['#project/nat/graphics','Season Graphics'],['#project/nat/product','Sample · Product'],['#project/nat/lookbook','27SS Lookbook']],
     research:[['#project/dash26','무신사 전체'],['#project/dashod','아웃도어'],['#project/dashkids','아동복']],
-    season:[['#project/oh-ss','오디너리홀리데이 25SS'],['#project/oh-fw','오디너리홀리데이 25FW'],['#project/op-ss','오션퍼시픽'],['#project/cmnz','코모니노즈'],['#project/ninoz-27','니노즈 27SS'],['#project/gola-w24','GOLA'],['#project/oh-vd','OH × Von Dutch'],['#project/oh-label','라벨·택']],
+    season:[['#project/oh-ss','오디너리홀리데이 25SS'],['#project/oh-fw','오디너리홀리데이 25FW'],['#project/op-ss','오션퍼시픽'],['#project/cmnz','코모니노즈'],['#project/ninoz-27','니노즈 27SS'],['#project/gola-w24','GOLA'],['#project/oh-vd','OH × Von Dutch'],['#project/oh-label','라벨·택'],['#sales','판매 성과']],
     touch:[['#project/ee-open','EE 매장 포스터'],['#project/lilcherry','릴체리 팝업'],['#project/oh-invite','오디너리 하우스 초대장']],
     ai:[['#project/ai','AI 모델 캐스팅북'],['#project/nat/lookbook','N.A.T 27SS AI 화보'],['#project/ai-work','AI × 그래픽 워크플로우']],
     textile:[['#project/texworld','텍스월드 2022—2024'],['#project/eland','이랜드월드 2018—2020'],['#project/silknavi','실크나비 2013—2017']],
@@ -720,7 +720,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
   };
   SUB.trim=SUB.season;
   const MODE=/[?&]for=konny(&|$)/.test(location.search)?'konny':/[?&]for=musinsa(&|$)/.test(location.search)?'musinsa':'';const QS=MODE?'?for='+MODE:'';
-  SUB.pages=[MODE==='konny'?['konny.html','코니 아이디어 보드']:['musinsa.html','무신사 포트폴리오'],...(MODE==='konny'?[]:[['musinsa.html#results','판매 성과']]),[(MODE==='konny'?'konny.html':'musinsa.html')+'#film','브랜드 필름'],['nat.html'+QS,'N.A.T 브랜드북'],['#project/ai','AI 모델 캐스팅북'],['#all-work','전체 작업 목록'],['#project/eenyminy/designer','디자이너 소개'],['pdf/CHOI_HYEJUNG_'+(MODE==='konny'?'KONNY':'MUSINSA')+'_Portfolio.pdf','PDF 포트폴리오']];
+  SUB.pages=[MODE==='konny'?['konny.html','코니 아이디어 보드']:['musinsa.html','무신사 포트폴리오'],['#sales','판매 성과'],[(MODE==='konny'?'konny.html':'musinsa.html')+'#film','브랜드 필름'],['nat.html'+QS,'N.A.T 브랜드북'],['#project/ai','AI 모델 캐스팅북'],['#all-work','전체 작업 목록'],['#project/eenyminy/designer','디자이너 소개'],['pdf/CHOI_HYEJUNG_'+(MODE==='konny'?'KONNY':'MUSINSA')+'_Portfolio.pdf','PDF 포트폴리오']];
   const sub=document.createElement('div');sub.className='ct-sub';sub.setAttribute('aria-label','하위 메뉴');bar.appendChild(sub);
   const TT={};[...bar.querySelectorAll('.ct-scroll a')].forEach(a=>TT[a.dataset.t]=a);
   let open='';
