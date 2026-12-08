@@ -1166,3 +1166,5 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 .case-iv dd:last-child{margin-bottom:0}.case-iv dd p{margin:0 0 14px}.case-iv dd p:last-child{margin:0}
 .case-iv u{text-decoration:underline;text-decoration-color:#c39a6b;text-decoration-thickness:2px;text-underline-offset:6px}
 @media(max-width:760px){.case-iv dl{padding:28px 20px 26px;border-radius:14px;margin-top:24px}.case-iv dt{font-size:16.5px}.case-iv dd{font-size:15.5px;line-height:1.9;margin-bottom:34px}}
+
+@media(max-width:760px){.ct-scroll{justify-content:flex-start}.ct-scroll a.ct-pg,.ct-scroll a.ct-pg.open:not(.on){position:sticky;left:0;z-index:3;background:#e6e7ec;box-shadow:6px 0 10px -4px rgba(246,245,241,.95)}.ct-sub.pg{gap:6px;row-gap:6px;padding-top:8px}.ct-sub.pg a{padding:11px 14px;font-size:14px;background:rgba(20,31,60,.05)}}
