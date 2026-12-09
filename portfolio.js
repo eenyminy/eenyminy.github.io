@@ -314,7 +314,7 @@
   }
   function magazineCurated(p){
     const e=window.PORTFOLIO_EDITION[p.id];
-    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'||p.id==='ninoz-27'?'theme-como':p.id==='ai-work'?'theme-ai':p.id==='nat-guide'?'theme-natg':'theme-ocean';
+    const theme=p.id==='lilcherry'?'theme-cherry':p.id==='oh-invite'?'theme-invite':p.id==='ee-open'?'theme-retail':p.id==='cmnz'||p.id==='ninoz-27'?'theme-como':p.id==='ai-work'?'theme-ai':p.id==='odp-27'?'theme-odp':p.id==='nat-guide'?'theme-natg':'theme-ocean';
     let html=magazineHeader(p,e.title,theme);
     const ordered=e.order?e.order.map(id=>e.sections.find(s=>s.id===id)).filter(Boolean).concat(e.sections.filter(s=>!e.order.includes(s.id))):e.sections;
     const chapterNav=e.nav||ordered.filter(s=>s.layout!=='archive').map(s=>[s.id,s.nav||s.label]);
@@ -411,12 +411,12 @@
     let html=magazineHeader(p,esc(p.title),p.category==='textile'?'theme-textile':'theme-fashion');
     const extraBooks=(p.secs||[]).filter(s=>s.sub==='LOOKBOOK');
     const hasTrim=(p.secs||[]).some(s=>/^TRIM/.test(s.t));
-    html+=caseNav([['lookbook',p.category==='textile'?'Campaign & textile':'Lookbook'],['collection',p.category==='textile'?'Collection':'Graphics'],...(hasTrim?[['trim','Trims']]:[])]);
+    html+=p.id==='odp-27'?caseNav([['lookbook','Graphic · 컬러웨이 2종']]):caseNav([['lookbook',p.category==='textile'?'Campaign & textile':'Lookbook'],['collection',p.category==='textile'?'Collection':'Graphics'],...(hasTrim?[['trim','Trims']]:[])]);
     if(p.id==='eland'){
       const first=p.secs[0];html+=`<section class="case-section" id="case-lookbook">${storyHeading('Snow White.','ROEM × DISNEY')}${storySpread([p.cover],[],'quiet')}${storySpread([first.items[0][0],first.items[2][0]],[],'offset')}</section>`;
     }else{
       const book=p.secs?.find(s=>/LOOKBOOK|^MOOD$/.test(s.t));
-      html+=`<section class="case-section" id="case-lookbook">${storySequence(book?book.items.map(x=>x[0]):[p.cover],[])}</section>`;
+      html+=p.id==='odp-27'?`<section class="case-section" id="case-lookbook">${storySpread(p.imgs,['컬러웨이 1 · 네이비','컬러웨이 2 · 화이트'],'offset')}</section>`:`<section class="case-section" id="case-lookbook">${storySequence(book?book.items.map(x=>x[0]):[p.cover],[])}</section>`;
     }
     if(extraBooks.length)html+=`<section class="case-section"><details class="artwork-details"><summary>룩북 더 보기 · ${extraBooks.map(b=>esc(b.t.split(' — ')[1]||b.t)).join(' / ')}</summary>${extraBooks.map(b=>`<h3 class="nat-ref-h">${esc(b.t)}</h3>${naturalGallery(b.items.map(x=>x[0]),b.items.map(x=>x[1]),'three')}`).join('')}</details></section>`;
     html+=`<section class="case-section" id="case-collection">${p.category==='textile'?'':storyHeading('Graphics,<br><em>artwork to product.</em>','그래픽 원본 → 상품 적용')}`;
