@@ -1169,4 +1169,4 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 
 @media(max-width:760px){.ct-scroll{justify-content:flex-start}.ct-scroll a.ct-pg,.ct-scroll a.ct-pg.open:not(.on){position:sticky;left:0;z-index:3;background:#e6e7ec;box-shadow:6px 0 10px -4px rgba(246,245,241,.95)}.ct-sub.pg{gap:6px;row-gap:6px;padding-top:8px}.ct-sub.pg a{padding:11px 14px;font-size:14px;background:rgba(20,31,60,.05)}}
 
-.case-body:has(#case-lookbook img[src*="ss27_journey"]) #case-collection{display:none}
+.case-body:has(#case-lookbook img[src*="odp/ss27_"]) #case-collection{display:none}
