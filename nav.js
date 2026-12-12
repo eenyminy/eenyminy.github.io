@@ -8,7 +8,6 @@ if(m==='musinsa')items.push(['무신사 포트폴리오','musinsa.html','musinsa
 if(m==='konny')items.push(['코니 아이디어 보드','konny.html','konny.html']);
 items.push(['N.A.T 브랜드북','nat.html'+s,'nat.html']);
 items.push(['판매 성과',m==='konny'?'konny.html#results':m==='musinsa'?'musinsa.html#results':'index.html#sales','']);
-items.push(['AI 화보','index.html'+s+'#ai-lookbook','']);
 items.push(['브랜드 필름',m==='konny'?'konny.html#film':m==='musinsa'?'musinsa.html#film':'index.html#ai-film','']);
 items.push(['소개','index.html'+s+'#project/eenyminy/designer','']);
 function links(cls){return items.map(function(i){return '<a class="'+cls+(i[2]===p?' on':'')+'" href="'+i[1]+'">'+i[0]+'</a>'}).join('')}

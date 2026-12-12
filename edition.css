@@ -1172,18 +1172,3 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 .case-body:has(#case-lookbook img[src*="odp/ss27_"]) #case-collection{display:none}
 
 .ai-odp .odp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ai-odp .odp-g figure{margin:0;position:relative}.ai-odp .odp-g img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.ai-odp .odp-g span{position:absolute;left:8px;top:8px;font:500 10px/1 Archivo,sans-serif;letter-spacing:.2em;color:#fff;background:rgba(0,0,0,.45);padding:4px 6px}.ai-odp .odp-ai{font-size:11px;color:#a9abb3;margin-top:10px}@media(max-width:760px){.ai-odp .odp-g{grid-template-columns:1fr 1fr}}
-
-/* 목차형 메인 (기본 주소) */
-.hx,.chv-bar{display:none}
-html.for-all .hx{display:block;padding:8px 46px 70px}
-.hx-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid #141f3c;padding-top:16px;margin-bottom:22px}
-.hx-h span{font:500 11px/1 ui-monospace,Menlo,monospace;letter-spacing:.16em;color:#6b7080}.hx-h b{font-size:20px;letter-spacing:-.02em}.hx-h a{margin-left:auto;font-size:13px;color:#141f3c;text-decoration:underline;text-underline-offset:3px}
-.hx-g{display:grid;grid-template-columns:repeat(5,1fr);gap:26px 16px}
-.hx-c{display:block;color:inherit;text-decoration:none}.hx-im{display:block;aspect-ratio:4/5;overflow:hidden;background:#e6e7ec}.hx-im img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.hx-c:hover .hx-im img{transform:scale(1.04)}
-.hx-c small{display:block;margin-top:10px;font:500 10px/1 ui-monospace,Menlo,monospace;letter-spacing:.14em;color:#6b7080}.hx-c b{display:block;margin-top:6px;font-size:16px;letter-spacing:-.02em}.hx-c i{display:block;margin-top:4px;font-style:normal;font-size:12.5px;color:#6b7080;line-height:1.5;word-break:keep-all}
-html.for-all:not(.chv) #work>section,html.for-all:not(.chv) #all-work{display:none}
-html.for-all.chv #top>section:not(.chv-on),html.for-all.chv #work>section:not(.chv-on){display:none}
-html.for-all.chv .chv-bar{display:block;padding:14px 46px 0;font-size:13px}.chv-bar a{color:#141f3c;text-decoration:underline;text-underline-offset:3px}
-html.for-all.chv[data-chv="ai"] #ai .ai-lb,html.for-all.chv[data-chv="lookbook"] #ai .ai-film,html.for-all.chv[data-chv="lookbook"] #ai .casting-feature,html.for-all.chv[data-chv="lookbook"] #ai .opening-casting,html.for-all.chv[data-chv="lookbook"] #ai .aiw-home,html.for-all.chv[data-chv="lookbook"] #ai .ai-footnote,html.for-all.chv[data-chv="lookbook"] #ai .chapter-heading>a{display:none}
-@media(max-width:760px){html.for-all .hx{padding:4px 20px 48px}.hx-g{grid-template-columns:1fr 1fr;gap:22px 12px}.hx-h b{font-size:17px}.hx-h a{margin-left:0;width:100%}html.for-all.chv .chv-bar{padding:12px 20px 0}}
-html.for-all.chv[data-chv="lookbook"] #ai .chap-ko{font-size:0}html.for-all.chv[data-chv="lookbook"] #ai .chap-ko::after{content:"N.A.T 27SS와 아웃도어 프로덕츠 26FW, AI 화보 두 편이에요";font-size:15px}
