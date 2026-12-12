@@ -153,7 +153,7 @@
       <figure class="nat-asset-cell nat-asset-signature"><figcaption>Signature</figcaption><img src="img/nat/signature.png" alt="Now and tomorrow 시그니처 원본"></figure>
       <figure class="nat-asset-cell nat-asset-story"><figcaption>Story symbol</figcaption><img src="img/nat/story.png" alt="해·달·고양이를 전개한 스토리 심볼 원본"></figure>
       <div class="nat-asset-cell nat-asset-colors"><h3>Color</h3><div class="nat-color-swatches">${b.colors.map(([name,hex])=>`<div><span style="background:${hex}"></span><small>${name}<br>${hex}</small></div>`).join('')}</div></div>
-      <div class="nat-asset-cell nat-asset-rules"><h3>Core rules</h3><p class="asset-rule-note">라벨·태그 적용 기준</p><ul>${b.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
+      <div class="nat-asset-cell nat-asset-rules"><h3>Core rules</h3><p class="asset-rule-note">라벨·행택 적용 기준</p><ul>${b.rules.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div>
       <div class="nat-credit-split"><div><h3>Brand Direction <span>(Creative Director)</span></h3><p>${esc(b.direction)}</p></div><div><h3>Visual Design <span>(최혜정)</span></h3><p>${esc(b.visual)}</p></div></div></section>`;
   }
 
