@@ -1170,3 +1170,5 @@ body.hero-light .hs-count{color:#1a1a1a;text-shadow:none}
 @media(max-width:760px){.ct-scroll{justify-content:flex-start}.ct-scroll a.ct-pg,.ct-scroll a.ct-pg.open:not(.on){position:sticky;left:0;z-index:3;background:#e6e7ec;box-shadow:6px 0 10px -4px rgba(246,245,241,.95)}.ct-sub.pg{gap:6px;row-gap:6px;padding-top:8px}.ct-sub.pg a{padding:11px 14px;font-size:14px;background:rgba(20,31,60,.05)}}
 
 .case-body:has(#case-lookbook img[src*="odp/ss27_"]) #case-collection{display:none}
+
+.ai-odp .odp-g{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.ai-odp .odp-g figure{margin:0;position:relative}.ai-odp .odp-g img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.ai-odp .odp-g span{position:absolute;left:8px;top:8px;font:500 10px/1 Archivo,sans-serif;letter-spacing:.2em;color:#fff;background:rgba(0,0,0,.45);padding:4px 6px}.ai-odp .odp-ai{font-size:11px;color:#a9abb3;margin-top:10px}@media(max-width:760px){.ai-odp .odp-g{grid-template-columns:1fr 1fr}}
