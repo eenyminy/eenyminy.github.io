@@ -718,7 +718,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
     touch:[['#project/ee-open','EE 매장 포스터'],['#project/lilcherry','릴체리 팝업'],['#project/oh-invite','오디너리 하우스 초대장']],
     ai:[['#project/ai','AI 모델 캐스팅북'],['#project/nat/lookbook','N.A.T 27SS AI 화보'],['#project/ai-work','AI × 그래픽 워크플로우']],
     textile:[['#project/texworld','텍스월드 2022—2024'],['#project/eland','이랜드월드 2018—2020'],['#project/silknavi','실크나비 2013—2017']],
-    lookbook:[['#ai-lookbook','N.A.T 27SS'],['#odp-lookbook','아웃도어 프로덕츠 26FW'],['#project/nat/lookbook','N.A.T 화보 전체 컷']],
+    lookbook:[['#ai-lookbook','N.A.T 27SS'],['#odp-lookbook','아웃도어 프로덕츠 26FW'],['#discus-lookbook','디스커스 73 제안 시안'],['#project/nat/lookbook','N.A.T 화보 전체 컷']],
     bx:[['#project/as','AS 과학전문학원'],['#project/eenyminy/system','포트폴리오 사이트']]
   };
   SUB.trim=SUB.season;
