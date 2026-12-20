@@ -1,10 +1,11 @@
 (function(){
 var p=(location.pathname.split('/').pop()||'index.html').toLowerCase(),q=location.search,m='';
 if(/[?&]for=konny(&|$)/.test(q)||p==='konny.html'||(p==='index.html'&&location.hash==='#konny'))m='konny';
-else if(/[?&]for=musinsa(&|$)/.test(q)||p==='musinsa.html')m='musinsa';
+else if(/[?&]for=musinsa(&|$)/.test(q)||p==='musinsa.html'||p==='pt.html')m='musinsa';
 var s=m?'?for='+m:'';
 var items=[['전체 포트폴리오','index.html'+s,'index.html']];
 if(m==='musinsa')items.push(['무신사 포트폴리오','musinsa.html','musinsa.html']);
+if(m==='musinsa')items.push(['전체보기','pt.html','pt.html']);
 if(m==='konny')items.push(['코니 아이디어 보드','konny.html','konny.html']);
 items.push(['N.A.T 브랜드북','nat.html'+s,'nat.html']);
 items.push(['판매 성과',m==='konny'?'konny.html#results':m==='musinsa'?'musinsa.html#results':'index.html#sales','']);
