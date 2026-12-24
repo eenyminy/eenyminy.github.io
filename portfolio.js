@@ -191,7 +191,7 @@
     if(p.collageSpreads)return textileCollageCase(p);
     const textile=p.category==='textile', analytics=p.category==='data';
     const role=p.role;
-    const note=analytics?'공개 랭킹을 분석해 상품 구성·소재·컬러를 제안한 기획 시뮬레이션입니다.':textile?'담당: 텍스타일 패턴 개발과 컬러웨이. 상품 이미지는 패턴의 적용 맥락을 보여주는 기존 자료입니다.':'담당: 상품 그래픽 디자인'+(p.brand.includes('VON DUTCH')?' 및 협업 로고. 상세페이지는 레이아웃 보조 작업입니다.':'.')+' 브랜드 룩북과 상품 사진은 그래픽의 적용 맥락을 보여주는 기존 자료입니다.';
+    const note=p.id==='seowoo'?'담당: CI 심볼·워드마크, 브랜드 가이드라인, 응용 시안 디자인. 명함·사인·웹 화면은 적용 예시 시안이고, 연락처와 이름은 예시 문구입니다.':analytics?'공개 랭킹을 분석해 상품 구성·소재·컬러를 제안한 기획 시뮬레이션입니다.':textile?'담당: 텍스타일 패턴 개발과 컬러웨이. 상품 이미지는 패턴의 적용 맥락을 보여주는 기존 자료입니다.':'담당: 상품 그래픽 디자인'+(p.brand.includes('VON DUTCH')?' 및 협업 로고. 상세페이지는 레이아웃 보조 작업입니다.':'.')+' 브랜드 룩북과 상품 사진은 그래픽의 적용 맥락을 보여주는 기존 자료입니다.';
     if(analytics){
       const D=[['dash26','무신사 전체'],['dashod','아웃도어'],['dashkids','아동복']];
       const sec=(p.secs||[])[0]||{items:(p.imgs||[]).map(r=>[r,''])};
@@ -253,7 +253,7 @@
     return html;
   }
   function magazineHeader(p,title,theme='',subtitle='') {
-    const role=p.category==='textile'?'Textile Design':p.category==='touchpoint'?'Graphic Design':'Graphic Design';
+    const role=p.id==='seowoo'?'CI Design':p.category==='textile'?'Textile Design':p.category==='touchpoint'?'Graphic Design':'Graphic Design';
     return caseHeader(p.brand,title,subtitle,role,p.season,'',p.caseMeta).replace('class="case-shell"',`class="case-shell magazine ${theme}"`);
   }
   function storyCredit(p,note='') {
@@ -476,6 +476,7 @@
   }
   function magazineCaseInner(p){
     if(p.id==='as')return asCase(p);
+    if(p.id==='seowoo')return generalCase(p);
     if(p.id==='oh-vd')return hotelCase(p);
     if(p.brand==='GOLA')return golaCase(p);
     if(window.PORTFOLIO_EDITION?.[p.id])return magazineCurated(p);
@@ -719,7 +720,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});})();
     ai:[['#project/ai','AI 모델 캐스팅북'],['#project/nat/lookbook','N.A.T 27SS AI 화보'],['#project/ai-work','AI × 그래픽 워크플로우']],
     textile:[['#project/texworld','텍스월드 2022—2024'],['#project/eland','이랜드월드 2018—2020'],['#project/silknavi','실크나비 2013—2017']],
     lookbook:[['#ai-lookbook','N.A.T 27SS'],['#odp-lookbook','아웃도어 프로덕츠 26FW'],['#discus-lookbook','디스커스 73 제안 시안'],['#project/nat/lookbook','N.A.T 화보 전체 컷']],
-    bx:[['#project/as','AS 과학전문학원'],['#project/eenyminy/system','포트폴리오 사이트']]
+    bx:[['#project/as','AS 과학전문학원'],['#project/seowoo','서우 CI'],['#project/eenyminy/system','포트폴리오 사이트']]
   };
   SUB.trim=SUB.season;
   const MODE=/[?&]for=konny(&|$)/.test(location.search)?'konny':/[?&]for=musinsa(&|$)/.test(location.search)?'musinsa':'';const QS=MODE?'?for='+MODE:'';
